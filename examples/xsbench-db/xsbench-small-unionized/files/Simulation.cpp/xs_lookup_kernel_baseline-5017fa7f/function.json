@@ -12,29 +12,29 @@
   "calls": [
     {
       "function": "fast_forward_LCG(unsigned long, unsigned long)",
-      "at": "files/Simulation.cpp/fast_forward_LCG",
+      "at": "files/Simulation.cpp/fast_forward_LCG-c9286ad1",
       "line": 62
     },
     {
       "function": "LCG_random_double(unsigned long*)",
-      "at": "files/Simulation.cpp/LCG_random_double",
+      "at": "files/Simulation.cpp/LCG_random_double-9be46cdf",
       "line": 65
     },
     {
       "function": "pick_mat(unsigned long*)",
-      "at": "files/Simulation.cpp/pick_mat",
+      "at": "files/Simulation.cpp/pick_mat-4aa70180",
       "line": 66
     },
     {
       "function": "calculate_macro_xs(double, int, long, long, int*, double*, double*, int*, NuclideGridPoint*, int*, double*, int, int, int)",
-      "at": "files/Simulation.cpp/calculate_macro_xs",
+      "at": "files/Simulation.cpp/calculate_macro_xs-99672c5d",
       "line": 71
     }
   ],
   "launched_by": [
     {
       "function": "run_event_based_simulation_baseline(Inputs, SimulationData, int)",
-      "at": "files/Simulation.cpp/run_event_based_simulation_baseline",
+      "at": "files/Simulation.cpp/run_event_based_simulation_baseline-93ef1a89",
       "line": 26,
       "launch_count": 1
     }

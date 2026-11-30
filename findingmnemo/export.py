@@ -21,6 +21,7 @@ clang's own headers (``__clang_hip_math.h``, ...) are left out.
 
 import datetime
 import glob
+import hashlib
 import json
 import os
 import re
@@ -437,11 +438,9 @@ def _assign_paths(prog: _Program, other_files: Iterable[str] = ()) -> Dict[Optio
     for fn in order:
         if fn.file not in file_dirs:
             add_file(fn.file)
-        path = f"{file_dirs[fn.file]}/{_dir_name(fn, lambda_lines)}"
-        if path in used:
-            # Overloads share a short name; the symbol tells them apart.
-            path = f"{file_dirs[fn.file]}/{_safe_name(fn.name)}"
-        fn.path = _unique(path, used)
+        # The symbol's hash tells apart overloads and template instances.
+        symbol = hashlib.sha1(fn.name.encode()).hexdigest()[:8]
+        fn.path = _unique(f"{file_dirs[fn.file]}/{_dir_name(fn, lambda_lines)}-{symbol}", used)
     for file in sorted(set(other_files) - set(file_dirs)):
         add_file(file)
     return file_dirs

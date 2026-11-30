@@ -8,6 +8,10 @@ from findingmnemo.export import (_assign_paths, _Function, _Names, _body, _dir_n
 from findingmnemo.ir import BasicBlock, Function, Loop
 
 
+def _h(symbol):
+    return hashlib.sha1(symbol.encode()).hexdigest()[:8]
+
+
 class _NoFunctions:
     functions = {}
     runtime = set()
@@ -117,7 +121,7 @@ def test_function_paths_leave_room_for_the_files_own_entries():
     paths = sorted(fn.path for fn in Prog.functions.values())
     assert "files/app.hip/source.hip" not in paths
     assert "files/app.hip/file.json" not in paths
-    assert "files/app.hip/run" in paths
+    assert f"files/app.hip/run-{_h('run()')}" in paths
     assert len(set(paths)) == 3
 
 
@@ -145,10 +149,9 @@ def test_paths_are_the_same_in_every_program():
     names = _Names().add(a).add(b)
     names.apply(a)
     names.apply(b)
-    assert a.functions[("host", "_Z1fi")].path == "files/app.hip/f"
-    assert a.functions[("host", "_Z1fd")].path == "files/app.hip/_Z1fd"
-    # On its own, b would name it files/app.hip/f.
-    assert b.functions[("host", "_Z1fd")].path == "files/app.hip/_Z1fd"
+    assert a.functions[("host", "_Z1fi")].path == f"files/app.hip/f-{_h('_Z1fi')}"
+    assert a.functions[("host", "_Z1fd")].path == f"files/app.hip/f-{_h('_Z1fd')}"
+    assert b.functions[("host", "_Z1fd")].path == f"files/app.hip/f-{_h('_Z1fd')}"
 
 
 def test_file_directories_are_the_same_in_every_program():
@@ -166,8 +169,8 @@ def test_function_in_two_files_has_a_path_in_each():
     names = _Names().add(a).add(b)
     names.apply(a)
     names.apply(b)
-    assert a.functions[("device", "g")].path == "files/x.h/g"
-    assert b.functions[("device", "g")].path == "files/x.h~2/g"
+    assert a.functions[("device", "g")].path == f"files/x.h/g-{_h('g')}"
+    assert b.functions[("device", "g")].path == f"files/x.h~2/g-{_h('g')}"
 
 
 def test_recorded_copy_is_only_mnemes_copy(tmp_path):

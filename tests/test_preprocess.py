@@ -1072,7 +1072,7 @@ def test_export_writes_files_mneme_did_not_copy(tmp_path):
     assert (files / "source.cpp").read_text() == "int main() {}\n"
     info, files = file_dir("gone.cpp")
     assert info == {"original_path": gone.file}
-    assert sorted(p.name for p in files.iterdir()) == ["file.json", "init"]
+    assert sorted(p.name for p in files.iterdir()) == ["file.json", gone.path.split("/")[-1]]
     # Functions name their file by its directory in the database.
     fn = json.loads((tmp_path / "db" / lam.path / "function.json").read_text())
     assert fn["file"] == "files/app.hip"

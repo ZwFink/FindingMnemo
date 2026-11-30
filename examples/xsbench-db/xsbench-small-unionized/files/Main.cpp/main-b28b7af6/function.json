@@ -6,7 +6,7 @@
   "calls": [
     {
       "function": "run_event_based_simulation_baseline(Inputs, SimulationData, int)",
-      "at": "files/Simulation.cpp/run_event_based_simulation_baseline",
+      "at": "files/Simulation.cpp/run_event_based_simulation_baseline-93ef1a89",
       "line": 65,
       "launch_count": 1
     }

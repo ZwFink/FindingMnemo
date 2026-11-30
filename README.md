@@ -73,7 +73,7 @@ findingmnemo export runs/myapp            # writes runs/myapp/findingmnemo-db/
 Several runs, for example one application with different inputs, can go into
 one database; each becomes a separate program directory. Function and file
 directories are named once for the whole database, so a path such as
-`files/<file>/<function>` names the same function in every program:
+`files/<file>/<function>-<hash>` names the same function in every program:
 
 ```bash
 findingmnemo export runs/app-small runs/app-large -o app-db
@@ -139,20 +139,20 @@ xsbench-db/
 │   │   ├── Main.cpp/
 │   │   │   ├── file.json       original path, "source_copied": "export-unchecked"
 │   │   │   ├── source.cpp      the file as the export read it
-│   │   │   └── main/function.json
+│   │   │   └── main-b28b7af6/function.json
 │   │   └── Simulation.cpp/
 │   │       ├── file.json       original path, "source_copied": "record"
 │   │       ├── source.cpp      the file as Mneme recorded it
-│   │       ├── run_event_based_simulation_baseline/function.json
-│   │       ├── xs_lookup_kernel_baseline/
+│   │       ├── run_event_based_simulation_baseline-93ef1a89/function.json
+│   │       ├── xs_lookup_kernel_baseline-5017fa7f/
 │   │       │   ├── function.json   lines 50-105, calls, launched_by, loop/block tree
 │   │       │   ├── source.cpp      the kernel's lines of that file
 │   │       │   ├── ir.ll           the kernel's LLVM IR
 │   │       │   ├── module.ll       the whole recorded module
 │   │       │   ├── isa.s           gfx942 disassembly
 │   │       │   └── instances.json  launch configurations Mneme recorded
-│   │       ├── calculate_macro_xs/{function.json, source.cpp, ir.ll}
-│   │       └── pick_mat/{function.json, source.cpp, ir.ll}
+│   │       ├── calculate_macro_xs-99672c5d/{function.json, source.cpp, ir.ll}
+│   │       └── pick_mat-4aa70180/{function.json, source.cpp, ir.ll}
 ```
 
 Every source file the database names (where functions are defined, and the
@@ -194,8 +194,12 @@ clang's own headers (`__clang_hip_math.h`, `__clang_hip_cmath.h`, ... in
 ### Function directory names
 
 A function's directory is named after its debug-info name, which clang writes
-the same way for host and device code, without parameters or return type. A
-few rules keep the names short and usable on any file system:
+the same way for host and device code, without parameters or return type,
+followed by `-` and the first 8 hex digits of the SHA-1 of its symbol (the
+demangled name for host frames). The hash tells apart overloads and template
+instances, and a function gets the same directory name in every database. A
+few rules keep the names short and usable on any file system (the table leaves
+out the hash):
 
 | source | debug-info name | directory |
 | --- | --- | --- |
@@ -211,15 +215,13 @@ few rules keep the names short and usable on any file system:
 - Names longer than 80 characters (RAJA kernels, for example) keep only the
   lambdas among their template arguments: `forall_hip_kernel[lambda@41]`, or
   `[...]` when there are none.
-- If two functions in a file still get the same name (overloads), the
-  directory falls back to the mangled symbol.
 
 With `-g`, host frames carry demangled names (`launch<main::'lambda'(int)>`)
 instead of clang's `(lambda at ...)` spelling; a lambda whose body is in the
 database is still written `lambda@<line>` wherever it appears. The full
 demangled name is always in `function.json`. A kernel's `forall[lambda@28]` and
-the device function `lambda@28` that it calls are the same lambda, so its body
-is easy to find from the kernel.
+the device function `lambda@28-<hash>` that it calls are the same lambda, so its
+body is easy to find from the kernel.
 
 ### Device source
 

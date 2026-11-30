@@ -9,12 +9,12 @@
   "called_by": [
     {
       "function": "xs_lookup_kernel_baseline(Inputs, SimulationData)",
-      "at": "files/Simulation.cpp/xs_lookup_kernel_baseline",
+      "at": "files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f",
       "line": 65
     },
     {
       "function": "pick_mat(unsigned long*)",
-      "at": "files/Simulation.cpp/pick_mat",
+      "at": "files/Simulation.cpp/pick_mat-4aa70180",
       "line": 317
     }
   ],

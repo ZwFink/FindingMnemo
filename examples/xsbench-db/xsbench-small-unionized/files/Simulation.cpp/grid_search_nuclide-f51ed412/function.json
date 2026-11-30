@@ -9,12 +9,12 @@
   "called_by": [
     {
       "function": "calculate_micro_xs(double, int, long, long, double*, int*, NuclideGridPoint*, long, double*, int, int)",
-      "at": "files/Simulation.cpp/calculate_micro_xs",
+      "at": "files/Simulation.cpp/calculate_micro_xs-ff3c2828",
       "line": 122
     },
     {
       "function": "calculate_micro_xs(double, int, long, long, double*, int*, NuclideGridPoint*, long, double*, int, int)",
-      "at": "files/Simulation.cpp/calculate_micro_xs",
+      "at": "files/Simulation.cpp/calculate_micro_xs-ff3c2828",
       "line": 163
     }
   ],

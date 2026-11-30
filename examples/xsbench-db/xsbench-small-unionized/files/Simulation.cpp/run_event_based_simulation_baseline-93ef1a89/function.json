@@ -6,7 +6,7 @@
   "launches": [
     {
       "function": "xs_lookup_kernel_baseline(Inputs, SimulationData)",
-      "at": "files/Simulation.cpp/xs_lookup_kernel_baseline",
+      "at": "files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f",
       "line": 26,
       "launch_count": 1
     }
@@ -14,7 +14,7 @@
   "called_by": [
     {
       "function": "main",
-      "at": "files/Main.cpp/main",
+      "at": "files/Main.cpp/main-b28b7af6",
       "file": "files/Main.cpp",
       "line": 65,
       "launch_count": 1
