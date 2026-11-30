@@ -9,7 +9,7 @@
   "called_by": [
     {
       "function": "xs_lookup_kernel_baseline(Inputs, SimulationData)",
-      "at": "files/Simulation.cpp/xs_lookup_kernel_baseline",
+      "at": "files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f",
       "line": 62
     }
   ],

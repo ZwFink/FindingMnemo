@@ -9,19 +9,19 @@
   "calls": [
     {
       "function": "grid_search_nuclide(long, double, NuclideGridPoint*, long, long)",
-      "at": "files/Simulation.cpp/grid_search_nuclide",
+      "at": "files/Simulation.cpp/grid_search_nuclide-f51ed412",
       "line": 122
     },
     {
       "function": "grid_search_nuclide(long, double, NuclideGridPoint*, long, long)",
-      "at": "files/Simulation.cpp/grid_search_nuclide",
+      "at": "files/Simulation.cpp/grid_search_nuclide-f51ed412",
       "line": 163
     }
   ],
   "called_by": [
     {
       "function": "calculate_macro_xs(double, int, long, long, int*, double*, double*, int*, NuclideGridPoint*, int*, double*, int, int, int)",
-      "at": "files/Simulation.cpp/calculate_macro_xs",
+      "at": "files/Simulation.cpp/calculate_macro_xs-99672c5d",
       "line": 236
     }
   ],
