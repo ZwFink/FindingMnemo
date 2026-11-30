@@ -71,7 +71,9 @@ findingmnemo export runs/myapp            # writes runs/myapp/findingmnemo-db/
 ```
 
 Several runs, for example one application with different inputs, can go into
-one database; each becomes a separate program directory:
+one database; each becomes a separate program directory. Function and file
+directories are named once for the whole database, so a path such as
+`files/<file>/<function>` names the same function in every program:
 
 ```bash
 findingmnemo export runs/app-small runs/app-large -o app-db

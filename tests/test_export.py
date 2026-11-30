@@ -2,9 +2,9 @@ import hashlib
 
 from mneme.recorded_execution import RecordedExecution
 
-from findingmnemo.export import (_assign_paths, _Function, _body, _dir_name, _is_constructor,
-                                 _is_runtime_function, _lambda_lines, _launch_totals, _recorded_copy,
-                                 _short_name)
+from findingmnemo.export import (_assign_paths, _Function, _Names, _body, _dir_name,
+                                 _is_constructor, _is_runtime_function, _lambda_lines, _launch_totals,
+                                 _recorded_copy, _short_name)
 from findingmnemo.ir import BasicBlock, Function, Loop
 
 
@@ -129,6 +129,45 @@ def test_files_named_only_by_call_sites_get_directories():
     # Files of functions keep the names they get without call sites.
     assert file_dirs == {"/lib/app.hip": "files/app.hip", "/src/app.hip": "files/app.hip~2",
                          "/src/util.h": "files/util.h"}
+
+
+class _Prog:
+    def __init__(self, functions, edge_files=()):
+        self.functions = {(fn.kind, fn.name): fn for fn in functions}
+        self.edges = {i: type("Edge", (), {"file": f})() for i, f in enumerate(edge_files)}
+        self.launch_paths = []
+
+
+def test_paths_are_the_same_in_every_program():
+    a = _Prog([_Function("host", "_Z1fi", "f(int)", None, "/src/app.hip", 5),
+               _Function("host", "_Z1fd", "f(double)", None, "/src/app.hip", 9)])
+    b = _Prog([_Function("host", "_Z1fd", "f(double)", None, "/src/app.hip", 9)])
+    names = _Names().add(a).add(b)
+    names.apply(a)
+    names.apply(b)
+    assert a.functions[("host", "_Z1fi")].path == "files/app.hip/f"
+    assert a.functions[("host", "_Z1fd")].path == "files/app.hip/_Z1fd"
+    # On its own, b would name it files/app.hip/f.
+    assert b.functions[("host", "_Z1fd")].path == "files/app.hip/_Z1fd"
+
+
+def test_file_directories_are_the_same_in_every_program():
+    a = _Prog([_fn("host", "run", file="/lib/app.hip", line=1),
+               _fn("host", "main", file="/src/app.hip", line=1)])
+    b = _Prog([_fn("host", "main", file="/src/app.hip", line=1)], ["/src/util.h"])
+    names = _Names().add(a).add(b)
+    assert names.apply(b) == {"/src/app.hip": "files/app.hip~2", "/src/util.h": "files/util.h"}
+    assert names.apply(a) == {"/lib/app.hip": "files/app.hip", "/src/app.hip": "files/app.hip~2"}
+
+
+def test_function_in_two_files_has_a_path_in_each():
+    a = _Prog([_fn("device", "g", file="/a/x.h", line=1)])
+    b = _Prog([_fn("device", "g", file="/b/x.h", line=1)])
+    names = _Names().add(a).add(b)
+    names.apply(a)
+    names.apply(b)
+    assert a.functions[("device", "g")].path == "files/x.h/g"
+    assert b.functions[("device", "g")].path == "files/x.h~2/g"
 
 
 def test_recorded_copy_is_only_mnemes_copy(tmp_path):
