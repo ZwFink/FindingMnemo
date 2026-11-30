@@ -27,7 +27,7 @@ import re
 import shutil
 import subprocess
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Dict, Iterable, List, Optional, Tuple
 
 from mneme.recorded_execution import RecordedExecution
@@ -447,6 +447,33 @@ def _assign_paths(prog: _Program, other_files: Iterable[str] = ()) -> Dict[Optio
     return file_dirs
 
 
+class _Names:
+    """Function and file directories, shared by the programs of a database."""
+
+    def __init__(self):
+        self.functions: Dict[tuple, _Function] = {}
+        self.files: set = set()
+        self.file_dirs: Optional[Dict[Optional[str], str]] = None
+
+    def add(self, prog) -> "_Names":
+        for fn in prog.functions.values():
+            known = self.functions.setdefault((fn.kind, fn.name, fn.file),
+                                              replace(fn, ir_fn=None, kernel=None, unit=None))
+            if known.line is None:
+                known.line = fn.line
+        self.files |= _referenced_files(prog)
+        return self
+
+    def apply(self, prog) -> Dict[Optional[str], str]:
+        """Set the program's function paths; return the directories of its files."""
+        if self.file_dirs is None:
+            self.file_dirs = _assign_paths(self, self.files)
+        for fn in prog.functions.values():
+            fn.path = self.functions[(fn.kind, fn.name, fn.file)].path
+        own = {fn.file for fn in prog.functions.values()} | _referenced_files(prog)
+        return {file: d for file, d in self.file_dirs.items() if file in own}
+
+
 def _last_line(fn: ir.Function) -> Optional[int]:
     """The last line of the function that generated code, as Mneme finds it
     for kernels. The recorded IR is not inlined, so every location in the
@@ -630,10 +657,10 @@ def _write_function(prog: _Program, fn: _Function, source: Optional[str], source
             } for dyn_hash, inst in k.record["instances"].items()])
 
 
-def _write_program(prog: _Program, out: str) -> None:
+def _write_program(prog: _Program, out: str, names: Optional[_Names] = None) -> None:
     # Source file -> its directory in the program directory, and file
     # directory -> its copy of the file, relative to the program directory.
-    file_dirs = prog.file_dirs = _assign_paths(prog, _referenced_files(prog))
+    file_dirs = prog.file_dirs = (names or _Names().add(prog)).apply(prog)
     prog.file_sources = {}
     prog.build_views()
     sources = {key: _function_source(prog, fn) for key, fn in prog.functions.items()}
@@ -782,14 +809,21 @@ def build(run_dirs: List[str], out_dir: str, llvm_bin: str) -> str:
     for run_dir in run_dirs:
         if not os.path.isfile(os.path.join(run_dir, "run.json")):
             raise SystemExit(f"findingmnemo export: {run_dir} is not a run directory (no run.json)")
+    # Name directories over all programs, so a path means the same in each.
+    run_dirs = [os.path.abspath(d) for d in run_dirs]
+    names, prog = _Names(), None
+    for run_dir in run_dirs:
+        prog = _Program(run_dir, llvm_bin)
+        names.add(prog)
     _prepare_output(out_dir)
     os.makedirs(out_dir, exist_ok=True)
     used: set = set()
     nodes, edges, index = [], [], []
     for run_dir in run_dirs:
-        prog = _Program(os.path.abspath(run_dir), llvm_bin)
+        if len(run_dirs) > 1:
+            prog = _Program(run_dir, llvm_bin)
         prog.dir = _unique(_safe_name(os.path.basename(os.path.normpath(prog.run_dir))), used)
-        _write_program(prog, os.path.join(out_dir, prog.dir))
+        _write_program(prog, os.path.join(out_dir, prog.dir), names)
         prog_nodes, prog_edges = [], []
         _graph(prog, prog_nodes, prog_edges)
         _write_graph(os.path.join(out_dir, prog.dir, "graph.json"), prog_nodes, prog_edges)
