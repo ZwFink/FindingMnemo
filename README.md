@@ -72,8 +72,8 @@ findingmnemo export runs/myapp            # writes runs/myapp/findingmnemo-db/
 
 Several runs, for example one application with different inputs, can go into
 one database; each becomes a separate program directory. Function and file
-directories are named once for the whole database, so a path such as
-`files/<file>/<function>-<hash>` names the same function in every program:
+directories are named by hashes of what they hold, so a path such as
+`files/<file>-<hash>/<function>-<hash>` names the same function in every program:
 
 ```bash
 findingmnemo export runs/app-small runs/app-large -o app-db
@@ -85,7 +85,7 @@ findingmnemo export runs/app-small runs/app-large -o app-db
 ### Copying a database
 
 Paths in a database are relative to it, so it can be copied or moved as is.
-Source files are named by their directory in the database (`files/<file>`),
+Source files are named by their directory in the database (`files/<file>-<hash>`),
 which holds a copy of the file; Mneme records and snapshots (`mneme_record`,
 and `prologue`/`epilogue` in `instances.json`) are relative to the program's
 `run_dir`. The only absolute paths are where things came from: `run_dir` and
@@ -136,30 +136,31 @@ xsbench-db/
 │   ├── launches.json           every launch: kernel, host call path, grid, block, count
 │   ├── graph.json              this program's part of the top-level graph.json
 │   ├── files/                  application source files
-│   │   ├── Main.cpp/
+│   │   ├── Main.cpp-9bd38710/
 │   │   │   ├── file.json       original path, "source_copied": "export-unchecked"
 │   │   │   ├── source.cpp      the file as the export read it
-│   │   │   └── main-b28b7af6/function.json
-│   │   └── Simulation.cpp/
+│   │   │   └── main-ab2650cc/function.json
+│   │   └── Simulation.cpp-a12f9823/
 │   │       ├── file.json       original path, "source_copied": "record"
 │   │       ├── source.cpp      the file as Mneme recorded it
-│   │       ├── run_event_based_simulation_baseline-ee86c64a/function.json
-│   │       ├── xs_lookup_kernel_baseline-5017fa7f/
+│   │       ├── run_event_based_simulation_baseline-13801dc1/function.json
+│   │       ├── xs_lookup_kernel_baseline-e40e6e44/
 │   │       │   ├── function.json   lines 50-105, calls, launched_by, loop/block tree
 │   │       │   ├── source.cpp      the kernel's lines of that file
 │   │       │   ├── ir.ll           the kernel's LLVM IR
 │   │       │   ├── module.ll       the whole recorded module
 │   │       │   ├── isa.s           gfx942 disassembly
 │   │       │   └── instances.json  launch configurations Mneme recorded
-│   │       ├── calculate_macro_xs-99672c5d/{function.json, source.cpp, ir.ll}
-│   │       └── pick_mat-4aa70180/{function.json, source.cpp, ir.ll}
+│   │       ├── calculate_macro_xs-dbb0c5b6/{function.json, source.cpp, ir.ll}
+│   │       └── pick_mat-0b3bfee5/{function.json, source.cpp, ir.ll}
 ```
 
 Every source file the database names (where functions are defined, and the
 files of call sites and launch call paths) has a directory under `files/`, and
 `file`, in `function.json`, call sites and `launches.json`, is that directory,
-relative to the program directory. Its `file.json` has the file's
-`original_path`, and the whole file is in `source.<ext>`, with `source_copied`
+relative to the program directory. Its `file.json` has the file's `sha1` and
+`original_path`, a list: identical copies of a file, such as a header and its
+installed copy, share one directory. The whole file is in `source.<ext>`, with `source_copied`
 saying where it came from: `record` for a file Mneme copied when it recorded a
 kernel defined there, `export` for one the export read from its original path
 and checked against the device compile (see below), such as an application
@@ -174,8 +175,9 @@ Every function directory has a `function.json`:
 | key | meaning |
 | --- | --- |
 | `kind` | `host`, `kernel` or `device` |
+| `sha1` | the function's SHA-1 (see [Directory names](#directory-names)) |
 | `name`, `symbol` | demangled name and linkage name (the plain name for C functions such as `main`) |
-| `file`, `line`, `end_line` | definition: the file's directory, such as `files/app.hip`, and lines; `end_line` (the closing brace) for kernels and device functions recorded by Mneme |
+| `file`, `line`, `end_line` | definition: the file's directory, such as `files/app.hip-1a2b3c4d`, and lines; `end_line` (the closing brace) for kernels and device functions recorded by Mneme |
 | `source_arch` | the GPU architecture whose compile `source.<ext>` shows |
 | `compiler_generated` | `true` for device code the compiler wrote, such as a copy constructor the class does not declare; it has no `source.<ext>` or `end_line`, and `line` is where the debug info puts it, a line naming the class |
 | `calls`, `called_by` | call sites: `function`, `at` (its directory), `line`, `file` if the call is in another file, and `launch_count` for host calls seen on the way to a launch |
@@ -191,14 +193,24 @@ to the program directory. HIP runtime helpers that device code calls
 clang's own headers (`__clang_hip_math.h`, `__clang_hip_cmath.h`, ... in
 `lib/clang/<version>/include/`) are left out.
 
-### Function directory names
+### Directory names
 
-A function's directory is named after its debug-info name, which clang writes
-the same way for host and device code, without parameters or return type,
-followed by `-` and the first 8 hex digits of the SHA-1 of its symbol. The hash tells apart overloads and template
-instances, and a function gets the same directory name in every database. A
-few rules keep the names short and usable on any file system (the table leaves
-out the hash):
+Every file and function has a `sha1`, 40 hex digits, and its directory is a
+readable name, `-` and the first 8 digits of it:
+
+- A file's SHA-1 is that of its `source.<ext>`, so identical copies are one
+  file. A file the export could not read hashes its original path, and
+  `_unknown`, the file of functions with no known file, hashes `_unknown`.
+- A function's SHA-1 is that of `<kind>\0<symbol>\0<file SHA-1>`, which tells
+  apart overloads and template instances.
+
+So a directory names the same file or function in every program of a database
+and in every database. The export fails if two hashes in one directory start
+with the same 8 digits. A file's directory is named after its file name. A
+function's is named after its debug-info name, which clang writes the same
+way for host and device code, without parameters or return type. A few rules
+keep the names short and usable on any file system (the table leaves out the
+hash):
 
 | source | debug-info name | directory |
 | --- | --- | --- |
@@ -336,7 +348,7 @@ G.add_edges_from((e["source"], e["target"], e) for e in g["edges"])
   instruction.
 - **Host lambdas have no scope or line** with `-gline-tables-only`: the
   debug info names their body `operator()`, and several host lambdas in one
-  file end up as `operator()`, `operator()~2`, and so on. Build with `-g`.
+  file are told apart only by their hashes, as `operator()-<hash>`. Build with `-g`.
 - **Kernel templates live where they are defined.** A RAJA or Kokkos kernel
   instantiated with an application lambda is filed under the library header
   that defines the kernel template, and its lambda body under the

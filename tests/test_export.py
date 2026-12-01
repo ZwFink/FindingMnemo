@@ -1,15 +1,13 @@
 import hashlib
 
+import pytest
+
 from mneme.recorded_execution import RecordedExecution
 
 from findingmnemo.export import (_assign_paths, _Function, _Names, _body, _dir_name,
                                  _is_constructor, _is_runtime_function, _lambda_lines, _launch_totals,
                                  _recorded_copy, _short_name)
 from findingmnemo.ir import BasicBlock, Function, Loop
-
-
-def _h(symbol):
-    return hashlib.sha1(symbol.encode()).hexdigest()[:8]
 
 
 class _NoFunctions:
@@ -112,34 +110,60 @@ def test_runtime_functions_include_clang_headers():
     assert not _is_runtime_function("_Z1fv", None)
 
 
-def test_function_paths_leave_room_for_the_files_own_entries():
-    class Prog:
-        functions = {("host", name): _fn("host", name, file="/src/app.hip", line=n)
-                     for n, name in enumerate(["source::hip(int)", "file::json()", "run()"], 1)}
-    file_dirs = _assign_paths(Prog())
-    assert file_dirs == {"/src/app.hip": "files/app.hip"}
-    paths = sorted(fn.path for fn in Prog.functions.values())
-    assert "files/app.hip/source.hip" not in paths
-    assert "files/app.hip/file.json" not in paths
-    assert f"files/app.hip/run-{_h('run()')}" in paths
-    assert len(set(paths)) == 3
-
-
-def test_files_named_only_by_call_sites_get_directories():
-    class Prog:
-        functions = {("host", "main"): _fn("host", "main", file="/src/app.hip", line=3),
-                     ("host", "run"): _fn("host", "run", file="/lib/app.hip", line=9)}
-    file_dirs = _assign_paths(Prog(), ["/src/util.h", "/src/app.hip"])
-    # Files of functions keep the names they get without call sites.
-    assert file_dirs == {"/lib/app.hip": "files/app.hip", "/src/app.hip": "files/app.hip~2",
-                         "/src/util.h": "files/util.h"}
+def _sha1(text):
+    return hashlib.sha1(text.encode()).hexdigest()
 
 
 class _Prog:
-    def __init__(self, functions, edge_files=()):
+    def __init__(self, functions, edge_files=(), copies=None):
         self.functions = {(fn.kind, fn.name): fn for fn in functions}
         self.edges = {i: type("Edge", (), {"file": f})() for i, f in enumerate(edge_files)}
         self.launch_paths = []
+        self.source_copies = copies or {}
+
+
+def test_files_are_named_by_their_contents(tmp_path):
+    app, util = tmp_path / "app.hip", tmp_path / "util.h"
+    app.write_text("int main() {}\n")
+    util.write_text("// util\n")
+    prog = _Prog([_fn("host", "main", file=str(app), line=1),
+                  _fn("host", "init", file=str(tmp_path / "gone.cpp"), line=1),
+                  _fn("host", "??", file=None)], [str(util)])
+    names = _Names().add(prog)
+    file_dirs = names.apply(prog)
+    app_sha1 = _sha1(app.read_text())
+    assert file_dirs == {
+        str(app): f"files/app.hip-{app_sha1[:8]}",
+        str(util): f"files/util.h-{_sha1(util.read_text())[:8]}",
+        # No contents: the path's hash.
+        str(tmp_path / "gone.cpp"): f"files/gone.cpp-{_sha1(str(tmp_path / 'gone.cpp'))[:8]}",
+        None: f"files/_unknown-{_sha1('_unknown')[:8]}",
+    }
+    main = prog.functions[("host", "main")]
+    assert main.sha1 == _sha1(f"host\0main\0{app_sha1}")
+    assert main.path == f"files/app.hip-{app_sha1[:8]}/main-{main.sha1[:8]}"
+
+
+def test_recorded_copy_is_hashed(tmp_path):
+    app, copy = tmp_path / "app.hip", tmp_path / "copy.hip"
+    app.write_text("changed since\n")
+    copy.write_text("as recorded\n")
+    prog = _Prog([_fn("kernel", "k", file=str(app), line=1)], copies={str(app): str(copy)})
+    assert _Names().add(prog).apply(prog)[str(app)].endswith(_sha1("as recorded\n")[:8])
+
+
+def test_identical_copies_share_a_directory(tmp_path):
+    (tmp_path / "a").mkdir()
+    (tmp_path / "b").mkdir()
+    for d in "ab":
+        (tmp_path / d / "x.h").write_text("same\n")
+    a = _Prog([_fn("device", "g", file=str(tmp_path / "a/x.h"), line=1)])
+    b = _Prog([_fn("device", "g", file=str(tmp_path / "b/x.h"), line=1)])
+    names = _Names().add(a).add(b)
+    names.apply(a)
+    names.apply(b)
+    assert a.functions[("device", "g")].path == b.functions[("device", "g")].path
+    assert names.files == {_sha1("same\n"): {str(tmp_path / "a/x.h"), str(tmp_path / "b/x.h")}}
 
 
 def test_paths_are_the_same_in_every_program():
@@ -149,28 +173,15 @@ def test_paths_are_the_same_in_every_program():
     names = _Names().add(a).add(b)
     names.apply(a)
     names.apply(b)
-    assert a.functions[("host", "_Z1fi")].path == f"files/app.hip/f-{_h('_Z1fi')}"
-    assert a.functions[("host", "_Z1fd")].path == f"files/app.hip/f-{_h('_Z1fd')}"
-    assert b.functions[("host", "_Z1fd")].path == f"files/app.hip/f-{_h('_Z1fd')}"
+    assert a.functions[("host", "_Z1fi")].path != a.functions[("host", "_Z1fd")].path
+    assert a.functions[("host", "_Z1fd")].path == b.functions[("host", "_Z1fd")].path
 
 
-def test_file_directories_are_the_same_in_every_program():
-    a = _Prog([_fn("host", "run", file="/lib/app.hip", line=1),
-               _fn("host", "main", file="/src/app.hip", line=1)])
-    b = _Prog([_fn("host", "main", file="/src/app.hip", line=1)], ["/src/util.h"])
-    names = _Names().add(a).add(b)
-    assert names.apply(b) == {"/src/app.hip": "files/app.hip~2", "/src/util.h": "files/util.h"}
-    assert names.apply(a) == {"/lib/app.hip": "files/app.hip", "/src/app.hip": "files/app.hip~2"}
-
-
-def test_function_in_two_files_has_a_path_in_each():
-    a = _Prog([_fn("device", "g", file="/a/x.h", line=1)])
-    b = _Prog([_fn("device", "g", file="/b/x.h", line=1)])
-    names = _Names().add(a).add(b)
-    names.apply(a)
-    names.apply(b)
-    assert a.functions[("device", "g")].path == f"files/x.h/g-{_h('g')}"
-    assert b.functions[("device", "g")].path == f"files/x.h~2/g-{_h('g')}"
+def test_hash_prefix_collision_fails():
+    fns = [_Function("host", n, n, None, "/src/app.hip", 1, file_sha1="f" * 40) for n in "ab"]
+    files = {"f" * 40: {"/src/app.hip"}, "abcdef12" + "0" * 32: {"/x.h"}, "abcdef12" + "1" * 32: {"/y.h"}}
+    with pytest.raises(SystemExit, match="same 8 digits"):
+        _assign_paths(fns, files)
 
 
 def test_recorded_copy_is_only_mnemes_copy(tmp_path):

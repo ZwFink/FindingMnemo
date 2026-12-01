@@ -1,7 +1,7 @@
 [
   {
     "kernel": "xs_lookup_kernel_baseline(Inputs, SimulationData)",
-    "at": "files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f",
+    "at": "files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
     "grid": [66407, 1, 1],
     "block": [256, 1, 1],
     "shared_mem": 0,
@@ -9,14 +9,14 @@
     "call_path": [
       {
         "function": "main",
-        "at": "files/Main.cpp/main-b28b7af6",
-        "file": "files/Main.cpp",
+        "at": "files/Main.cpp-9bd38710/main-ab2650cc",
+        "file": "files/Main.cpp-9bd38710",
         "line": 65
       },
       {
         "function": "run_event_based_simulation_baseline(Inputs, SimulationData, int)",
-        "at": "files/Simulation.cpp/run_event_based_simulation_baseline-ee86c64a",
-        "file": "files/Simulation.cpp",
+        "at": "files/Simulation.cpp-a12f9823/run_event_based_simulation_baseline-13801dc1",
+        "file": "files/Simulation.cpp-a12f9823",
         "line": 26
       }
     ]
