@@ -1,6 +1,7 @@
 {
   "kind": "host",
   "name": "run_event_based_simulation_baseline(Inputs, SimulationData, int)",
+  "symbol": "_Z35run_event_based_simulation_baseline6Inputs14SimulationDatai",
   "file": "files/Simulation.cpp",
   "line": 16,
   "launches": [

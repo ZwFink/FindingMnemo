@@ -7,8 +7,10 @@
   "end_line": 105,
   "source_arch": "gfx942",
   "isa_instructions": 814,
-  "static_hash": "120311061111988283",
-  "mneme_record": "record-db/120311061111988283.json",
+  "static_hash": "14380600431204941255",
+  "mneme_record": "record-db/14380600431204941255.json",
+  "launch_count": 1,
+  "gpu_time_ns": 22842233,
   "calls": [
     {
       "function": "fast_forward_LCG(unsigned long, unsigned long)",
@@ -34,7 +36,7 @@
   "launched_by": [
     {
       "function": "run_event_based_simulation_baseline(Inputs, SimulationData, int)",
-      "at": "files/Simulation.cpp/run_event_based_simulation_baseline-93ef1a89",
+      "at": "files/Simulation.cpp/run_event_based_simulation_baseline-ee86c64a",
       "line": 26,
       "launch_count": 1
     }

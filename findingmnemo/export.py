@@ -50,8 +50,7 @@ class _Kernel:
 class _Function:
     # host, kernel or device.
     kind: str
-    # Linkage name for device code; host functions only have the name the
-    # symbolizer reports.
+    # Linkage name.
     name: str
     display_name: str
     # Name from the debug info, which clang writes the same way for host and
@@ -136,7 +135,8 @@ class _Program:
                               | {p.kernel for p in self.launch_paths})
         self.gpu_arch, self.code = isa.disassemble_kernels(self.run["executable"], kernel_names,
                                                            llvm_bin)
-        self.demangled = _demangle(kernel_names, llvm_bin)
+        host_names = sorted({f.function for p in self.launch_paths for f in p.frames})
+        self.demangled = _demangle(kernel_names + host_names, llvm_bin)
 
         for path, record in records:
             self._add_recorded_kernel(record, path, record_dir, llvm_bin)
@@ -282,7 +282,8 @@ class _Program:
         if kernel.kernel is None:
             # Launched but not recorded by Mneme, e.g. from a library not built for Mneme.
             kernel.kernel = _Kernel(code)
-        frames = [self.function("host", f.function, f.function, f.function, f.file, f.start_line)
+        frames = [self.function("host", f.function, self.demangled[f.function],
+                                self.demangled[f.function], f.file, f.start_line)
                   for f in launch.frames]
         for i in range(len(frames) - 1):
             site = launch.frames[i]
@@ -606,9 +607,7 @@ def _write_function(prog: _Program, fn: _Function, source: Optional[str], source
     fn_dir = os.path.join(out, fn.path)
     os.makedirs(fn_dir, exist_ok=True)
     k = fn.kernel
-    data = {"kind": fn.kind, "name": fn.display_name}
-    if fn.name != fn.display_name:
-        data["symbol"] = fn.name
+    data = {"kind": fn.kind, "name": fn.display_name, "symbol": fn.name}
     for key, value in (("file", prog.file_ref(fn.file)), ("line", fn.line),
                        ("end_line", fn.end_line)):
         if value is not None:
@@ -682,7 +681,8 @@ def _write_program(prog: _Program, out: str, names: Optional[_Names] = None) -> 
         "block": list(p.block),
         "shared_mem": p.shared_mem,
         "count": p.count,
-        "call_path": [{"function": f.function, "at": prog.functions[("host", f.function)].path,
+        "call_path": [{"function": prog.functions[("host", f.function)].display_name,
+                       "at": prog.functions[("host", f.function)].path,
                        "file": prog.file_ref(f.file), "line": f.line} for f in p.frames],
     } for p in prog.launch_paths])
     recorded_at = prog.run.get("recorded_at")
