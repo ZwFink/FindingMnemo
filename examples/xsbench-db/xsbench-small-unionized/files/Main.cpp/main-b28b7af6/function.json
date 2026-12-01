@@ -1,12 +1,13 @@
 {
   "kind": "host",
   "name": "main",
+  "symbol": "main",
   "file": "files/Main.cpp",
   "line": 3,
   "calls": [
     {
       "function": "run_event_based_simulation_baseline(Inputs, SimulationData, int)",
-      "at": "files/Simulation.cpp/run_event_based_simulation_baseline-93ef1a89",
+      "at": "files/Simulation.cpp/run_event_based_simulation_baseline-ee86c64a",
       "line": 65,
       "launch_count": 1
     }

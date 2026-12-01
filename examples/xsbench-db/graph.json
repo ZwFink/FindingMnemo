@@ -13,7 +13,7 @@
     "unionized"
    ],
    "gpu_arch": "gfx942",
-   "hostname": "tuolumne1085"
+   "hostname": "tuolumne1024"
   },
   {
    "id": "xsbench-small-unionized/files/Main.cpp",
@@ -806,10 +806,10 @@
    "line": 3
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/run_event_based_simulation_baseline-93ef1a89",
+   "id": "xsbench-small-unionized/files/Simulation.cpp/run_event_based_simulation_baseline-ee86c64a",
    "kind": "host_function",
    "label": "run_event_based_simulation_baseline(Inputs, SimulationData, int)",
-   "name": "run_event_based_simulation_baseline(Inputs, SimulationData, int)",
+   "name": "_Z35run_event_based_simulation_baseline6Inputs14SimulationDatai",
    "file": "xsbench-small-unionized/files/Simulation.cpp",
    "line": 16
   }
@@ -1312,7 +1312,7 @@
   },
   {
    "source": "xsbench-small-unionized/files/Simulation.cpp",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/run_event_based_simulation_baseline-93ef1a89",
+   "target": "xsbench-small-unionized/files/Simulation.cpp/run_event_based_simulation_baseline-ee86c64a",
    "kind": "contains"
   },
   {
@@ -1398,7 +1398,7 @@
   },
   {
    "source": "xsbench-small-unionized/files/Main.cpp/main-b28b7af6",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/run_event_based_simulation_baseline-93ef1a89",
+   "target": "xsbench-small-unionized/files/Simulation.cpp/run_event_based_simulation_baseline-ee86c64a",
    "kind": "calls",
    "origin": "stack",
    "call_file": "xsbench-small-unionized/files/Main.cpp",
@@ -1406,7 +1406,7 @@
    "launches": 1
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/run_event_based_simulation_baseline-93ef1a89",
+   "source": "xsbench-small-unionized/files/Simulation.cpp/run_event_based_simulation_baseline-ee86c64a",
    "target": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f",
    "kind": "launches",
    "origin": "launch",

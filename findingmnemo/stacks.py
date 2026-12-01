@@ -23,6 +23,7 @@ _RUNTIME_LIBRARIES = (
 
 @dataclass(frozen=True)
 class Frame:
+    # Linkage name, or the plain name for C functions; "??" if unknown.
     function: str
     file: Optional[str]
     line: Optional[int]
@@ -47,7 +48,7 @@ def _symbolize(module: str, offsets: List[int], llvm_bin: str) -> Dict[int, List
         return {}
     proc = subprocess.run(
         [f"{llvm_bin}/llvm-symbolizer", f"--obj={module}", "--output-style=JSON",
-         "--inlining", "--demangle"],
+         "--inlining", "--no-demangle"],
         input="\n".join(hex(o) for o in offsets), capture_output=True, text=True,
     )
     results = {}
@@ -84,7 +85,8 @@ def load_launch_paths(stack_dir: str, llvm_bin: str) -> List[LaunchPath]:
                     continue
                 for sym in symbols[mod].get(offset - 1, []):
                     name = sym.get("FunctionName") or "??"
-                    if name.startswith("__device_stub__"):
+                    # The compiler-generated host stub of the kernel launch.
+                    if "__device_stub__" in name:
                         continue
                     frames.append(Frame(
                         function=name,

@@ -143,7 +143,7 @@ xsbench-db/
 │   │   └── Simulation.cpp/
 │   │       ├── file.json       original path, "source_copied": "record"
 │   │       ├── source.cpp      the file as Mneme recorded it
-│   │       ├── run_event_based_simulation_baseline-93ef1a89/function.json
+│   │       ├── run_event_based_simulation_baseline-ee86c64a/function.json
 │   │       ├── xs_lookup_kernel_baseline-5017fa7f/
 │   │       │   ├── function.json   lines 50-105, calls, launched_by, loop/block tree
 │   │       │   ├── source.cpp      the kernel's lines of that file
@@ -174,7 +174,7 @@ Every function directory has a `function.json`:
 | key | meaning |
 | --- | --- |
 | `kind` | `host`, `kernel` or `device` |
-| `name`, `symbol` | demangled name and linkage name (device code only; host frames have no linkage name) |
+| `name`, `symbol` | demangled name and linkage name (the plain name for C functions such as `main`) |
 | `file`, `line`, `end_line` | definition: the file's directory, such as `files/app.hip`, and lines; `end_line` (the closing brace) for kernels and device functions recorded by Mneme |
 | `source_arch` | the GPU architecture whose compile `source.<ext>` shows |
 | `compiler_generated` | `true` for device code the compiler wrote, such as a copy constructor the class does not declare; it has no `source.<ext>` or `end_line`, and `line` is where the debug info puts it, a line naming the class |
@@ -195,8 +195,7 @@ clang's own headers (`__clang_hip_math.h`, `__clang_hip_cmath.h`, ... in
 
 A function's directory is named after its debug-info name, which clang writes
 the same way for host and device code, without parameters or return type,
-followed by `-` and the first 8 hex digits of the SHA-1 of its symbol (the
-demangled name for host frames). The hash tells apart overloads and template
+followed by `-` and the first 8 hex digits of the SHA-1 of its symbol. The hash tells apart overloads and template
 instances, and a function gets the same directory name in every database. A
 few rules keep the names short and usable on any file system (the table leaves
 out the hash):
