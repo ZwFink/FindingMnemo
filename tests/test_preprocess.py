@@ -1052,10 +1052,11 @@ def test_export_writes_files_mneme_did_not_copy(tmp_path):
     prog.run = {"executable": "app", "arguments": []}
     prog.run_dir, prog.gpu_arch, prog.launch_paths = str(tmp_path), "gfx942", []
     prog.edges, prog.runtime = {}, set()
-    _write_program(prog, str(tmp_path / "db"))
+    prog.dir = "app"
+    _write_program(prog, str(tmp_path / "db" / "app"))
 
     def file_dir(path):
-        files = tmp_path / "db" / prog.file_dirs[path]
+        files = tmp_path / "db" / "app" / prog.file_dirs[path]
         return json.loads((files / "file.json").read_text()), files
 
     def sha1(data):
@@ -1065,7 +1066,7 @@ def test_export_writes_files_mneme_did_not_copy(tmp_path):
     assert info == {"sha1": sha1(app.encode()), "original_path": [unit.file]}
     assert (files / "source.hip").read_bytes() == app.encode()
     lam = next(fn for fn in prog.functions.values() if fn.display_name == "operator()")
-    assert (tmp_path / "db" / lam.path / "source.hip").exists()
+    assert (tmp_path / "db" / "app" / lam.path / "source.hip").exists()
     info, files = file_dir(header)
     assert info == {"sha1": sha1(b"// Mneme's copy\n"), "original_path": [header]}
     assert (files / "source.h").read_text() == "// Mneme's copy\n"
@@ -1077,9 +1078,9 @@ def test_export_writes_files_mneme_did_not_copy(tmp_path):
     info, files = file_dir(gone.file)
     assert info == {"sha1": sha1(gone.file.encode()), "original_path": [gone.file]}
     assert sorted(p.name for p in files.iterdir()) == ["file.json", gone.path.split("/")[-1]]
-    # Functions name their file by its directory in the database.
-    fn = json.loads((tmp_path / "db" / lam.path / "function.json").read_text())
-    assert fn["file"] == prog.file_dirs[unit.file]
+    # Functions name their file by its directory, relative to the database.
+    fn = json.loads((tmp_path / "db" / "app" / lam.path / "function.json").read_text())
+    assert fn["file"] == "app/" + prog.file_dirs[unit.file]
 
 
 @needs_clang

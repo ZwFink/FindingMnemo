@@ -3,14 +3,14 @@
   "label": "fast_forward_LCG(unsigned long, unsigned long)",
   "symbol": "_Z16fast_forward_LCGmm",
   "sha1": "49a9512832182f0f6ceda381feedec74bed9d97f",
-  "file": "files/Simulation.cpp-a12f9823",
+  "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
   "line": 342,
   "end_line": 368,
   "source_arch": "gfx942",
   "called_by": [
     {
       "function": "xs_lookup_kernel_baseline(Inputs, SimulationData)",
-      "at": "files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
+      "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
       "line": 62
     }
   ],

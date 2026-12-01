@@ -3,26 +3,26 @@
   "label": "calculate_macro_xs(double, int, long, long, int*, double*, double*, int*, NuclideGridPoint*, int*, double*, int, int, int)",
   "symbol": "_Z18calculate_macro_xsdillPiPdS0_S_P16NuclideGridPointS_S0_iii",
   "sha1": "dbb0c5b6f218e6f55b72f31280fe4b6a146e3d64",
-  "file": "files/Simulation.cpp-a12f9823",
+  "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
   "line": 193,
   "end_line": 242,
   "source_arch": "gfx942",
   "calls": [
     {
       "function": "grid_search(long, double, double*)",
-      "at": "files/Simulation.cpp-a12f9823/grid_search-8b253c39",
+      "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39",
       "line": 214
     },
     {
       "function": "calculate_micro_xs(double, int, long, long, double*, int*, NuclideGridPoint*, long, double*, int, int)",
-      "at": "files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
+      "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
       "line": 236
     }
   ],
   "called_by": [
     {
       "function": "xs_lookup_kernel_baseline(Inputs, SimulationData)",
-      "at": "files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
+      "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
       "line": 71
     }
   ],

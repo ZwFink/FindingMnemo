@@ -24,6 +24,7 @@ import glob
 import hashlib
 import json
 import os
+import posixpath
 import re
 import shutil
 import subprocess
@@ -264,9 +265,18 @@ class _Program:
                              f"not part of its recorded device compile")
         return fn.unit, views[fn.file]
 
+    def ref(self, path: str) -> str:
+        """A path in the program directory, relative to the database."""
+        return posixpath.join(self.dir, path)
+
+    def function_id(self, fn: "_Function") -> str:
+        """The function's directory relative to the database, also its node id."""
+        return self.ref(fn.path)
+
     def file_ref(self, path: Optional[str]) -> Optional[str]:
-        """The file's directory, relative to the program directory."""
-        return self.file_dirs.get(os.path.normpath(path)) if path else None
+        """The file's directory, relative to the database."""
+        file_dir = self.file_dirs.get(os.path.normpath(path)) if path else None
+        return self.ref(file_dir) if file_dir else None
 
     def record_ref(self, path: str) -> str:
         """A path in the recording, relative to the run directory."""
@@ -573,7 +583,7 @@ def _display(prog: _Program, name: str) -> str:
 
 
 def _site(prog: _Program, edge: _Edge, other: _Function, own_file: Optional[str]) -> dict:
-    site = {"function": other.display_name, "at": other.path}
+    site = {"function": other.display_name, "function_id": prog.function_id(other)}
     if edge.file and prog.file_ref(edge.file) != prog.file_ref(own_file):
         site["file"] = prog.file_ref(edge.file)
     if edge.line:
@@ -726,8 +736,8 @@ def _merge_edges(prog: _Program) -> None:
 
 def _write_program(prog: _Program, out: str, names: Optional[_Names] = None) -> None:
     names = names or _Names().add(prog)
-    # Source file -> its directory in the program directory, and file
-    # directory -> its copy of the file, relative to the program directory.
+    # Source file -> its directory, and file directory -> its copy of the
+    # file, both relative to the program directory.
     file_dirs = prog.file_dirs = names.apply(prog)
     _merge_edges(prog)
     prog.file_sources = {}
@@ -743,17 +753,17 @@ def _write_program(prog: _Program, out: str, names: Optional[_Names] = None) -> 
         "recorded_at": prog.run.get("recorded_at"),
         "gpu_arch": prog.gpu_arch,
         "run_dir": prog.run_dir,
-        "kernels": [k.path for k in kernels],
+        "kernels": [prog.function_id(k) for k in kernels],
     })
     _write_json(os.path.join(out, "launches.json"), [{
         "kernel": prog.functions[("kernel", p.kernel)].display_name,
-        "at": prog.functions[("kernel", p.kernel)].path,
+        "function_id": prog.function_id(prog.functions[("kernel", p.kernel)]),
         "grid": list(p.grid),
         "block": list(p.block),
         "shared_mem": p.shared_mem,
         "count": p.count,
         "call_path": [{"function": prog.functions[("host", f.function)].display_name,
-                       "at": prog.functions[("host", f.function)].path,
+                       "function_id": prog.function_id(prog.functions[("host", f.function)]),
                        "file": prog.file_ref(f.file), "line": f.line} for f in p.frames],
     } for p in prog.launch_paths])
     recorded_at = prog.run.get("recorded_at")
@@ -814,21 +824,16 @@ def _graph(prog: _Program, nodes: list, edges: list) -> None:
     def edge(source, target, kind, **attrs):
         edges.append({"source": source, "target": target, "kind": kind, **attrs})
 
-    def fn_id(fn):
-        return f"{prog.dir}/{fn.path}"
-
-    def file_id(path):
-        ref = prog.file_ref(path)
-        return f"{prog.dir}/{ref}" if ref else None
+    fn_id, file_id = prog.function_id, prog.file_ref
 
     node(prog.dir, "program", prog.dir, arguments=prog.run["arguments"], gpu_arch=prog.gpu_arch,
          hostname=prog.run.get("hostname"))
     functions = list(prog.functions.values())
     for file_dir in sorted(set(prog.file_dirs.values())):
         source = prog.file_sources.get(file_dir)
-        node(f"{prog.dir}/{file_dir}", "source_file", prog.dir_label[file_dir],
-             sha1=prog.dir_sha1[file_dir], source=f"{prog.dir}/{source}" if source else None)
-        edge(prog.dir, f"{prog.dir}/{file_dir}", "contains")
+        node(prog.ref(file_dir), "source_file", prog.dir_label[file_dir],
+             sha1=prog.dir_sha1[file_dir], source=prog.ref(source) if source else None)
+        edge(prog.dir, prog.ref(file_dir), "contains")
 
     for fn in functions:
         attrs = {"symbol": fn.name, "sha1": fn.sha1, "file": file_id(fn.file), "line": fn.line}
@@ -837,7 +842,7 @@ def _graph(prog: _Program, nodes: list, edges: list) -> None:
         if fn.kernel and fn.kernel.code.instructions:
             attrs["isa_instructions"] = fn.kernel.code.instructions
         node(fn_id(fn), f"{fn.kind}_function", fn.display_name, **attrs)
-        edge(f"{prog.dir}/{os.path.dirname(fn.path)}", fn_id(fn), "contains")
+        edge(prog.ref(os.path.dirname(fn.path)), fn_id(fn), "contains")
 
         if fn.kernel and fn.kernel.record:
             for dyn_hash, inst in fn.kernel.record.get("instances", {}).items():
