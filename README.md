@@ -137,11 +137,11 @@ xsbench-db/
 │   ├── graph.json              this program's part of the top-level graph.json
 │   ├── files/                  application source files
 │   │   ├── Main.cpp-9bd38710/
-│   │   │   ├── file.json       original path, "source_copied": "export-unchecked"
+│   │   │   ├── file.json       sha1, original paths
 │   │   │   ├── source.cpp      the file as the export read it
 │   │   │   └── main-ab2650cc/function.json
 │   │   └── Simulation.cpp-a12f9823/
-│   │       ├── file.json       original path, "source_copied": "record"
+│   │       ├── file.json       sha1, original paths
 │   │       ├── source.cpp      the file as Mneme recorded it
 │   │       ├── run_event_based_simulation_baseline-13801dc1/function.json
 │   │       ├── xs_lookup_kernel_baseline-e40e6e44/
@@ -160,15 +160,13 @@ files of call sites and launch call paths) has a directory under `files/`, and
 `file`, in `function.json`, call sites and `launches.json`, is that directory,
 relative to the program directory. Its `file.json` has the file's `sha1` and
 `original_path`, a list: identical copies of a file, such as a header and its
-installed copy, share one directory. The whole file is in `source.<ext>`, with `source_copied`
-saying where it came from: `record` for a file Mneme copied when it recorded a
-kernel defined there, `export` for one the export read from its original path
-and checked against the device compile (see below), such as an application
-file whose device lambdas a RAJA or MFEM kernel template in a library header
-runs, and `export-unchecked` for one read from its original path with nothing
-to check it against, such as a file with only host code; that one also has
-`"modified_after_recording": true` if the file changed after the recording. A
-file the export could not read has no `source.<ext>` or `source_copied`.
+installed copy, share one directory. The whole file is in `source.<ext>`: the copy Mneme made
+when it recorded a kernel defined there, else the file the export read from
+its original path. A file with device code the export checked against the
+device compile (see below); a file with only host code, or one only call sites
+name, has nothing to check it against, so it is copied as it is at export
+time, and the export warns if it changed after the recording. A file the
+export could not read has no `source.<ext>`.
 
 Every function directory has a `function.json`:
 
@@ -236,9 +234,9 @@ body is easy to find from the kernel.
 
 ### Device source
 
-A file's `source.<ext>` is the file as written; one the export read
-(`"source_copied": "export"`) is the text its functions' sources were cut
-from, after the MD5 check below. A kernel's or device function's
+A file's `source.<ext>` is the file as written; one with device code that
+Mneme did not copy is the text its functions' sources were cut from, after the
+MD5 check below. A kernel's or device function's
 `source.<ext>` is the function as the device compiled it: the
 export reads the command of the compile the function came from in the
 recorded module's debug info (a module linked from several files, as in a HIP
@@ -355,8 +353,8 @@ G.add_edges_from((e["source"], e["target"], e) for e in g["edges"])
   application file.
 - **Host source is not checked against the build.** A file with only host
   code is copied from its original path when the database is exported, so it
-  can differ from what was built if it changed since; `file.json` then says
-  `"modified_after_recording": true` (from the file's modification time).
+  can differ from what was built if it changed since; the export then warns
+  (from the file's modification time).
 - **Function ends come from brace matching.** The debug info records where a
   function starts, not where it ends, and only by line. The export finds the
   function on its start line, at its name or, for a lambda, at the `[` of the

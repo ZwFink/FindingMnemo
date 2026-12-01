@@ -775,24 +775,22 @@ def _write_program(prog: _Program, out: str, names: Optional[_Names] = None) -> 
         view = next((v for v in map(prog.file_view, named) if v), None)
         original = next((p for p in named if _stored_source(prog, p)), None)
         if copy:
-            file_info["source_copied"] = "record"
             shutil.copyfile(copy, source)
         elif view:
             # Mneme copies only the file that defines each kernel, so device
             # code elsewhere, such as an application lambda that a library
             # kernel template runs, comes from the file the views were cut from.
-            file_info["source_copied"] = "export"
             with open(source, "w", newline="") as f:
                 f.write("".join(view.lines))
         elif original:
             # Host code, and files only call sites name, have no device view
             # to check the file against, so it may have changed since.
-            file_info["source_copied"] = "export-unchecked"
             if recorded_at and (datetime.datetime.fromtimestamp(os.path.getmtime(original))
                                 > datetime.datetime.fromisoformat(recorded_at)):
-                file_info["modified_after_recording"] = True
+                print(f"findingmnemo export: warning: {original} changed after the recording",
+                      file=sys.stderr)
             shutil.copyfile(original, source)
-        if "source_copied" in file_info:
+        if copy or view or original:
             with open(source, "rb") as f:
                 if _sha1(f.read()) != sha1:
                     raise SystemExit(f"findingmnemo export: {named[0]} changed during the export")
