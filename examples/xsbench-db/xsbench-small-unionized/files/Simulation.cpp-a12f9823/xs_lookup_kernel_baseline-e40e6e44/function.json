@@ -7,6 +7,7 @@
   "line": 50,
   "end_line": 105,
   "source_arch": "gfx942",
+  "compiler_generated": false,
   "isa_instructions": 814,
   "static_hash": "14380600431204941255",
   "mneme_record": "record-db/14380600431204941255.json",
@@ -16,21 +17,25 @@
     {
       "function": "fast_forward_LCG(unsigned long, unsigned long)",
       "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/fast_forward_LCG-49a95128",
+      "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
       "line": 62
     },
     {
       "function": "LCG_random_double(unsigned long*)",
       "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/LCG_random_double-43d05c98",
+      "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
       "line": 65
     },
     {
       "function": "pick_mat(unsigned long*)",
       "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5",
+      "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
       "line": 66
     },
     {
       "function": "calculate_macro_xs(double, int, long, long, int*, double*, double*, int*, NuclideGridPoint*, int*, double*, int, int, int)",
       "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6",
+      "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
       "line": 71
     }
   ],
@@ -38,6 +43,7 @@
     {
       "function": "run_event_based_simulation_baseline(Inputs, SimulationData, int)",
       "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/run_event_based_simulation_baseline-13801dc1",
+      "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
       "line": 26,
       "launch_count": 1
     }
@@ -46,12 +52,14 @@
     {
       "block": "entry",
       "instructions": 52,
-      "lines": [53, 55]
+      "lines": [53, 55],
+      "calls": []
     },
     {
       "block": "if.then",
       "instructions": 1,
-      "lines": [56, 56]
+      "lines": [56, 56],
+      "calls": []
     },
     {
       "block": "if.end",
@@ -66,34 +74,40 @@
         {
           "block": "for.cond",
           "instructions": 5,
-          "lines": [96, 96]
+          "lines": [96, 96],
+          "calls": []
         },
         {
           "block": "for.body",
           "instructions": 5,
-          "lines": [98, 98]
+          "lines": [98, 98],
+          "calls": []
         },
         {
           "block": "if.then10",
           "instructions": 1,
-          "lines": [102, 102]
+          "lines": [102, 102],
+          "calls": []
         },
         {
           "block": "for.inc",
           "instructions": 4,
-          "lines": [96, 96]
+          "lines": [96, 96],
+          "calls": []
         }
       ]
     },
     {
       "block": "for.cond.cleanup",
       "instructions": 8,
-      "lines": [104, 105]
+      "lines": [104, 105],
+      "calls": []
     },
     {
       "block": "cleanup",
       "instructions": 1,
-      "lines": [105, 105]
+      "lines": [105, 105],
+      "calls": []
     }
   ]
 }

@@ -36,7 +36,7 @@ from mneme.recorded_execution import RecordedExecution
 
 from . import ir, isa, preprocess, stacks
 
-FORMAT = "findingmnemo-db/1"
+FORMAT = "findingmnemo-db/2"
 
 
 @dataclass
@@ -565,14 +565,10 @@ def _body(prog: _Program, fn: ir.Function) -> list:
                 parent = fn.loops[i].parent
                 (loops[parent]["body"] if parent is not None else top).append(loops[i])
                 placed.add(i)
-        entry = {"block": block.label, "instructions": block.instructions}
-        lines = _lines(block, fn.file)
-        if lines:
-            entry["lines"] = lines
         calls = [_display(prog, c) for c in dict.fromkeys(block.callees)
                  if c not in prog.runtime and not _is_runtime_function(c, None)]
-        if calls:
-            entry["calls"] = calls
+        entry = {"block": block.label, "instructions": block.instructions,
+                 "lines": _lines(block, fn.file), "calls": calls}
         (loops[containing[-1]]["body"] if containing else top).append(entry)
     return top
 
@@ -582,12 +578,10 @@ def _display(prog: _Program, name: str) -> str:
     return fn.display_name if fn else name
 
 
-def _site(prog: _Program, edge: _Edge, other: _Function, own_file: Optional[str]) -> dict:
-    site = {"function": other.display_name, "function_id": prog.function_id(other)}
-    if edge.file and prog.file_ref(edge.file) != prog.file_ref(own_file):
-        site["file"] = prog.file_ref(edge.file)
-    if edge.line:
-        site["line"] = edge.line
+def _site(prog: _Program, edge: _Edge, other: _Function) -> dict:
+    site = {"function": other.display_name, "function_id": prog.function_id(other),
+            "file": prog.file_ref(edge.file), "line": edge.line or None}
+    # Only dynamic edges count launches.
     if edge.launches is not None:
         site["launch_count"] = edge.launches
     return site
@@ -630,7 +624,7 @@ def _function_source(prog: _Program, fn: _Function) -> Tuple[Optional[str], dict
     if not fn.ir_fn:
         return None, {}
     if fn.ir_fn.artificial:
-        return None, {"compiler_generated": True}
+        return None, {"source_arch": None, "compiler_generated": True}
     if not fn.file or not fn.line:
         raise SystemExit(f"findingmnemo export: the debug info has no source location for "
                          f"{fn.display_name}")
@@ -653,19 +647,25 @@ def _function_source(prog: _Program, fn: _Function) -> Tuple[Optional[str], dict
         raise SystemExit(f"findingmnemo export: cannot find the closing brace of "
                          f"{fn.display_name}, which starts on line {fn.line} of {fn.file}")
     fn.end_line = end
-    return view.text(fn.line, end), {"source_arch": unit.arch}
+    return view.text(fn.line, end), {"source_arch": unit.arch, "compiler_generated": False}
 
 
 def _launch_totals(record: dict) -> dict:
     """The kernel's launch count and summed GPU time over the whole run, from
-    the Mneme record. Older Mneme versions write neither, and Mneme writes the
-    time only when recording with MNEME_KERNEL_TIMING."""
-    totals = {}
-    if "TotalLaunches" in record:
-        totals["launch_count"] = record["TotalLaunches"]
-    if "TotalTimeNs" in record:
-        totals["gpu_time_ns"] = record["TotalTimeNs"]
-    return totals
+    the Mneme record, or None. Older Mneme versions write neither, and Mneme
+    writes the time only when recording with MNEME_KERNEL_TIMING."""
+    return {"launch_count": record.get("TotalLaunches"), "gpu_time_ns": record.get("TotalTimeNs")}
+
+
+# The keys of function.json for each kind, after kind, label, symbol, sha1,
+# file and line. All are written, None or [] when unknown or empty.
+_KIND_KEYS = {
+    "host": ("calls", "called_by", "launches"),
+    "device": ("end_line", "source_arch", "compiler_generated", "calls", "called_by", "body"),
+    "kernel": ("end_line", "source_arch", "compiler_generated", "isa_instructions", "static_hash",
+               "mneme_record", "launch_count", "gpu_time_ns", "calls", "launched_by", "body"),
+}
+_SITE_LISTS = ("calls", "launches", "called_by", "launched_by")
 
 
 def _write_function(prog: _Program, fn: _Function, source: Optional[str], source_info: dict,
@@ -673,22 +673,15 @@ def _write_function(prog: _Program, fn: _Function, source: Optional[str], source
     fn_dir = os.path.join(out, fn.path)
     os.makedirs(fn_dir, exist_ok=True)
     k = fn.kernel
-    data = {"kind": fn.kind, "label": fn.display_name, "symbol": fn.name, "sha1": fn.sha1}
-    for key, value in (("file", prog.file_ref(fn.file)), ("line", fn.line),
-                       ("end_line", fn.end_line)):
-        if value is not None:
-            data[key] = value
-    data.update(source_info)
-
+    data = {"kind": fn.kind, "label": fn.display_name, "symbol": fn.name, "sha1": fn.sha1,
+            "file": prog.ref(posixpath.dirname(fn.path)), "line": fn.line}
+    values = {"end_line": fn.end_line, **source_info}
     if k:
-        if k.code.instructions:
-            data["isa_instructions"] = k.code.instructions
-        if fn.line is None and k.code.line:
-            data["entry_line"] = k.code.line
+        values["isa_instructions"] = k.code.instructions
         if k.record:
-            data["static_hash"] = str(k.record["StaticHash"])
-            data["mneme_record"] = prog.record_ref(k.record_path)
-            data.update(_launch_totals(k.record))
+            values["static_hash"] = str(k.record["StaticHash"])
+            values["mneme_record"] = prog.record_ref(k.record_path)
+            values.update(_launch_totals(k.record))
 
     out_edges = [e for e in prog.edges.values() if e.caller is fn]
     in_edges = [e for e in prog.edges.values() if e.callee is fn]
@@ -696,10 +689,15 @@ def _write_function(prog: _Program, fn: _Function, source: Optional[str], source
                               ("launches", [e for e in out_edges if e.origin == "launch"], "callee"),
                               ("called_by", [e for e in in_edges if e.origin != "launch"], "caller"),
                               ("launched_by", [e for e in in_edges if e.origin == "launch"], "caller")):
-        if edges:
-            data[key] = [_site(prog, e, getattr(e, other), fn.file) for e in edges]
+        values[key] = [_site(prog, e, getattr(e, other)) for e in edges]
     if fn.ir_fn:
-        data["body"] = _body(prog, fn.ir_fn)
+        values["body"] = _body(prog, fn.ir_fn)
+    for key in _KIND_KEYS[fn.kind]:
+        data[key] = values.get(key, [] if key in _SITE_LISTS else None)
+    for key in _SITE_LISTS:
+        if values[key] and key not in data:
+            raise SystemExit(f"findingmnemo export: {fn.display_name}, a {fn.kind} function, "
+                             f"has {key}")
     _write_json(os.path.join(fn_dir, "function.json"), data)
 
     if fn.ir_fn:
@@ -743,6 +741,10 @@ def _write_program(prog: _Program, out: str, names: Optional[_Names] = None) -> 
     prog.file_sources = {}
     prog.build_views()
     sources = {key: _function_source(prog, fn) for key, fn in prog.functions.items()}
+    for fn in prog.functions.values():
+        # A kernel Mneme did not record has only its first instruction's line.
+        if fn.line is None and fn.kernel and fn.kernel.code.line:
+            fn.line = fn.kernel.code.line
     os.makedirs(out)
     kernels = sorted((f for f in prog.functions.values() if f.kind == "kernel"), key=lambda f: f.path)
     _write_json(os.path.join(out, "program.json"), {
@@ -836,13 +838,13 @@ def _graph(prog: _Program, nodes: list, edges: list) -> None:
         edge(prog.dir, prog.ref(file_dir), "contains")
 
     for fn in functions:
-        attrs = {"symbol": fn.name, "sha1": fn.sha1, "file": file_id(fn.file), "line": fn.line}
-        if fn.end_line:
+        attrs = {"symbol": fn.name, "sha1": fn.sha1, "file": prog.ref(posixpath.dirname(fn.path)),
+                 "line": fn.line}
+        if fn.kind != "host":
             attrs["end_line"] = fn.end_line
-        if fn.kernel and fn.kernel.code.instructions:
-            attrs["isa_instructions"] = fn.kernel.code.instructions
-        if fn.kernel and fn.kernel.record:
-            attrs.update(_launch_totals(fn.kernel.record))
+        if fn.kind == "kernel":
+            attrs["isa_instructions"] = fn.kernel.code.instructions if fn.kernel else None
+            attrs.update(_launch_totals(fn.kernel.record if fn.kernel and fn.kernel.record else {}))
         node(fn_id(fn), f"{fn.kind}_function", fn.display_name, **attrs)
         edge(prog.ref(os.path.dirname(fn.path)), fn_id(fn), "contains")
 
@@ -886,7 +888,7 @@ def _prepare_output(out_dir: str) -> None:
     index = os.path.join(out_dir, "index.json")
     try:
         with open(index) as f:
-            ours = json.load(f).get("format") == FORMAT
+            ours = str(json.load(f).get("format")).startswith("findingmnemo-db/")
     except (OSError, ValueError):
         ours = False
     if ours:

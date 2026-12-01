@@ -7,15 +7,18 @@
   "line": 193,
   "end_line": 242,
   "source_arch": "gfx942",
+  "compiler_generated": false,
   "calls": [
     {
       "function": "grid_search(long, double, double*)",
       "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39",
+      "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
       "line": 214
     },
     {
       "function": "calculate_micro_xs(double, int, long, long, double*, int*, NuclideGridPoint*, long, double*, int, int)",
       "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
+      "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
       "line": 236
     }
   ],
@@ -23,6 +26,7 @@
     {
       "function": "xs_lookup_kernel_baseline(Inputs, SimulationData)",
       "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
+      "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
       "line": 71
     }
   ],
@@ -30,7 +34,8 @@
     {
       "block": "entry",
       "instructions": 3,
-      "lines": [205, 205]
+      "lines": [205, 205],
+      "calls": []
     },
     {
       "loop": "for.cond",
@@ -39,19 +44,22 @@
         {
           "block": "for.cond",
           "instructions": 3,
-          "lines": [205, 205]
+          "lines": [205, 205],
+          "calls": []
         },
         {
           "block": "for.body",
           "instructions": 5,
-          "lines": [205, 206]
+          "lines": [205, 206],
+          "calls": []
         }
       ]
     },
     {
       "block": "for.cond.cleanup",
       "instructions": 2,
-      "lines": [213, 213]
+      "lines": [213, 213],
+      "calls": []
     },
     {
       "block": "if.then",
@@ -62,17 +70,20 @@
     {
       "block": "if.else",
       "instructions": 2,
-      "lines": [215, 215]
+      "lines": [215, 215],
+      "calls": []
     },
     {
       "block": "if.then3",
       "instructions": 5,
-      "lines": [217, 219]
+      "lines": [217, 219],
+      "calls": []
     },
     {
       "block": "if.end6",
       "instructions": 2,
-      "lines": [231, 231]
+      "lines": [231, 231],
+      "calls": []
     },
     {
       "loop": "for.cond7",
@@ -81,7 +92,8 @@
         {
           "block": "for.cond7",
           "instructions": 6,
-          "lines": [231, 231]
+          "lines": [231, 231],
+          "calls": []
         },
         {
           "block": "for.body13",
@@ -96,26 +108,30 @@
             {
               "block": "for.cond22",
               "instructions": 3,
-              "lines": [239, 239]
+              "lines": [239, 239],
+              "calls": []
             },
             {
               "block": "for.body25",
               "instructions": 10,
-              "lines": [239, 240]
+              "lines": [239, 240],
+              "calls": []
             }
           ]
         },
         {
           "block": "for.cond.cleanup24",
           "instructions": 3,
-          "lines": [231, 241]
+          "lines": [231, 241],
+          "calls": []
         }
       ]
     },
     {
       "block": "for.cond.cleanup11",
       "instructions": 1,
-      "lines": [242, 242]
+      "lines": [242, 242],
+      "calls": []
     }
   ]
 }

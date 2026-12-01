@@ -27,15 +27,15 @@ def test_body_nests_blocks_in_loops():
         Loop(2, "inner", ["inner"], parent=0),
     ])
     assert _body(_NoFunctions(), fn) == [
-        {"block": "entry", "instructions": 3, "lines": [10, 10]},
+        {"block": "entry", "instructions": 3, "lines": [10, 10], "calls": []},
         {"loop": "outer", "depth": 1, "body": [
-            {"block": "outer", "instructions": 2, "lines": [11, 11]},
+            {"block": "outer", "instructions": 2, "lines": [11, 11], "calls": []},
             {"loop": "inner", "depth": 2, "body": [
                 {"block": "inner", "instructions": 4, "lines": [12, 13], "calls": ["g"]},
             ]},
-            {"block": "latch", "instructions": 1},
+            {"block": "latch", "instructions": 1, "lines": None, "calls": []},
         ]},
-        {"block": "exit", "instructions": 1, "lines": [15, 15]},
+        {"block": "exit", "instructions": 1, "lines": [15, 15], "calls": []},
     ]
 
 
@@ -210,5 +210,5 @@ def test_launch_totals_come_from_the_mneme_record():
     assert _launch_totals({"TotalLaunches": 7, "TotalTimeNs": 31160, "TimingSource": "profiler"}) \
         == {"launch_count": 7, "gpu_time_ns": 31160}
     # Recorded without MNEME_KERNEL_TIMING, or by a Mneme that did not count launches.
-    assert _launch_totals({"TotalLaunches": 7}) == {"launch_count": 7}
-    assert _launch_totals({}) == {}
+    assert _launch_totals({"TotalLaunches": 7}) == {"launch_count": 7, "gpu_time_ns": None}
+    assert _launch_totals({}) == {"launch_count": None, "gpu_time_ns": None}

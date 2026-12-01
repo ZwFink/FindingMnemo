@@ -9,8 +9,11 @@
     {
       "function": "run_event_based_simulation_baseline(Inputs, SimulationData, int)",
       "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/run_event_based_simulation_baseline-13801dc1",
+      "file": "xsbench-small-unionized/files/Main.cpp-9bd38710",
       "line": 65,
       "launch_count": 1
     }
-  ]
+  ],
+  "called_by": [],
+  "launches": []
 }

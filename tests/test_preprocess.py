@@ -920,7 +920,7 @@ def test_export_writes_the_device_view(tmp_path):
     fn = _Function("device", helper.name, "helper(double)", "helper", unit.file, helper.line)
     fn.ir_fn, fn.unit = helper, unit
     source, info = _function_source(prog, fn)
-    assert info == {"source_arch": "gfx942"}
+    assert info == {"source_arch": "gfx942", "compiler_generated": False}
     assert fn.end_line == helper.line + 7
     assert source.split("\n") == ["__device__ double helper(double a) {", "", "  NOTHING(a)",
                                   "  return transform(a);", "", "", "", "}", ""]
@@ -963,7 +963,8 @@ def test_compiler_generated_functions_have_no_source(tmp_path):
     assert sorted(name for name, fn in functions.items() if fn.ir_fn.artificial
                   and not _is_runtime_function(name, fn.file)) == sorted(copies)
     for name in copies:
-        assert _function_source(prog, functions[name]) == (None, {"compiler_generated": True})
+        assert _function_source(prog, functions[name]) == (None, {"source_arch": None,
+                                                                   "compiler_generated": True})
         assert functions[name].end_line is None
     assert _function_source(prog, functions["_ZN9ReduceSumI7hip_poliEC2Ei"])[0] == \
         "  __device__ ReduceSum(int x) : in(x) {}\n"

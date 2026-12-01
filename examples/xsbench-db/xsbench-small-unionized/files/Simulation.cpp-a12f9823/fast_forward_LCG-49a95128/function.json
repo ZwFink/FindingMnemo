@@ -7,10 +7,13 @@
   "line": 342,
   "end_line": 368,
   "source_arch": "gfx942",
+  "compiler_generated": false,
+  "calls": [],
   "called_by": [
     {
       "function": "xs_lookup_kernel_baseline(Inputs, SimulationData)",
       "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
+      "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
       "line": 62
     }
   ],
@@ -18,32 +21,38 @@
     {
       "block": "entry",
       "instructions": 2,
-      "lines": [349, 354]
+      "lines": [349, 354],
+      "calls": []
     },
     {
       "block": "while.cond",
       "instructions": 7,
-      "lines": [354, 354]
+      "lines": [354, 354],
+      "calls": []
     },
     {
       "block": "while.body",
       "instructions": 3,
-      "lines": [356, 356]
+      "lines": [356, 356],
+      "calls": []
     },
     {
       "block": "if.then",
       "instructions": 4,
-      "lines": [358, 360]
+      "lines": [358, 360],
+      "calls": []
     },
     {
       "block": "if.end",
       "instructions": 7,
-      "lines": [354, 364]
+      "lines": [354, 364],
+      "calls": []
     },
     {
       "block": "while.end",
       "instructions": 4,
-      "lines": [367, 367]
+      "lines": [367, 367],
+      "calls": []
     }
   ]
 }
