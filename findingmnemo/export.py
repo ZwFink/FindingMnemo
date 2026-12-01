@@ -663,7 +663,7 @@ def _write_function(prog: _Program, fn: _Function, source: Optional[str], source
     fn_dir = os.path.join(out, fn.path)
     os.makedirs(fn_dir, exist_ok=True)
     k = fn.kernel
-    data = {"kind": fn.kind, "name": fn.display_name, "symbol": fn.name, "sha1": fn.sha1}
+    data = {"kind": fn.kind, "label": fn.display_name, "symbol": fn.name, "sha1": fn.sha1}
     for key, value in (("file", prog.file_ref(fn.file)), ("line", fn.line),
                        ("end_line", fn.end_line)):
         if value is not None:
@@ -761,7 +761,7 @@ def _write_program(prog: _Program, out: str, names: Optional[_Names] = None) -> 
     copies: Dict[str, List[Optional[str]]] = {}
     for path, sha1 in prog.file_sha1.items():
         copies.setdefault(sha1, []).append(path)
-    prog.dir_sha1 = {}
+    prog.dir_sha1, prog.dir_label = {}, {}
     for sha1, paths in sorted(copies.items()):
         file_dir = names.dirs[sha1]
         prog.dir_sha1[file_dir] = sha1
@@ -769,6 +769,8 @@ def _write_program(prog: _Program, out: str, names: Optional[_Names] = None) -> 
         file_info = {"sha1": sha1,
                      "original_path": sorted(p for p in names.files[sha1] if p)}
         named = sorted(p for p in paths if p)
+        prog.dir_label[file_dir] = (os.path.basename(file_info["original_path"][0])
+                                    if file_info["original_path"] else _UNKNOWN)
         source_rel = f"{file_dir}/{_source_name(named[0] if named else None)}"
         source = os.path.join(out, source_rel)
         copy = next((prog.source_copies[p] for p in named if p in prog.source_copies), None)
@@ -819,17 +821,17 @@ def _graph(prog: _Program, nodes: list, edges: list) -> None:
         ref = prog.file_ref(path)
         return f"{prog.dir}/{ref}" if ref else None
 
-    node(prog.dir, "program", prog.name, arguments=prog.run["arguments"], gpu_arch=prog.gpu_arch,
+    node(prog.dir, "program", prog.dir, arguments=prog.run["arguments"], gpu_arch=prog.gpu_arch,
          hostname=prog.run.get("hostname"))
     functions = list(prog.functions.values())
     for file_dir in sorted(set(prog.file_dirs.values())):
         source = prog.file_sources.get(file_dir)
-        node(f"{prog.dir}/{file_dir}", "source_file", os.path.basename(file_dir),
+        node(f"{prog.dir}/{file_dir}", "source_file", prog.dir_label[file_dir],
              sha1=prog.dir_sha1[file_dir], source=f"{prog.dir}/{source}" if source else None)
         edge(prog.dir, f"{prog.dir}/{file_dir}", "contains")
 
     for fn in functions:
-        attrs = {"name": fn.name, "sha1": fn.sha1, "file": file_id(fn.file), "line": fn.line}
+        attrs = {"symbol": fn.name, "sha1": fn.sha1, "file": file_id(fn.file), "line": fn.line}
         if fn.end_line:
             attrs["end_line"] = fn.end_line
         if fn.kernel and fn.kernel.code.instructions:

@@ -1,6 +1,6 @@
 {
   "kind": "host",
-  "name": "main",
+  "label": "main",
   "symbol": "main",
   "sha1": "ab2650ccd9e520b4489782858ee9a85856fe19aa",
   "file": "files/Main.cpp-9bd38710",

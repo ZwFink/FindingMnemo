@@ -1,6 +1,6 @@
 {
   "kind": "device",
-  "name": "calculate_macro_xs(double, int, long, long, int*, double*, double*, int*, NuclideGridPoint*, int*, double*, int, int, int)",
+  "label": "calculate_macro_xs(double, int, long, long, int*, double*, double*, int*, NuclideGridPoint*, int*, double*, int, int, int)",
   "symbol": "_Z18calculate_macro_xsdillPiPdS0_S_P16NuclideGridPointS_S0_iii",
   "sha1": "dbb0c5b6f218e6f55b72f31280fe4b6a146e3d64",
   "file": "files/Simulation.cpp-a12f9823",

@@ -1,6 +1,6 @@
 {
   "kind": "device",
-  "name": "LCG_random_double(unsigned long*)",
+  "label": "LCG_random_double(unsigned long*)",
   "symbol": "_Z17LCG_random_doublePm",
   "sha1": "43d05c98552d8027f1ffb2b716303a56d8089056",
   "file": "files/Simulation.cpp-a12f9823",

@@ -1,6 +1,6 @@
 {
   "kind": "device",
-  "name": "grid_search(long, double, double*)",
+  "label": "grid_search(long, double, double*)",
   "symbol": "_Z11grid_searchldPd",
   "sha1": "8b253c39f3d7158b93a9ee6a459f66bbbafc07ba",
   "file": "files/Simulation.cpp-a12f9823",
