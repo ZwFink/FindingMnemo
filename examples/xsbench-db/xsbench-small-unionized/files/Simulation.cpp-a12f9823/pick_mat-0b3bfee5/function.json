@@ -1,6 +1,6 @@
 {
   "kind": "device",
-  "name": "pick_mat(unsigned long*)",
+  "label": "pick_mat(unsigned long*)",
   "symbol": "_Z8pick_matPm",
   "sha1": "0b3bfee567fd47baee96812ad420ebd00ba9f3df",
   "file": "files/Simulation.cpp-a12f9823",

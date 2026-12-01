@@ -174,7 +174,7 @@ Every function directory has a `function.json`:
 | --- | --- |
 | `kind` | `host`, `kernel` or `device` |
 | `sha1` | the function's SHA-1 (see [Directory names](#directory-names)) |
-| `name`, `symbol` | demangled name and linkage name (the plain name for C functions such as `main`) |
+| `label`, `symbol` | demangled name and linkage name (the plain name for C functions such as `main`) |
 | `file`, `line`, `end_line` | definition: the file's directory, such as `files/app.hip-1a2b3c4d`, and lines; `end_line` (the closing brace) for kernels and device functions recorded by Mneme |
 | `source_arch` | the GPU architecture whose compile `source.<ext>` shows |
 | `compiler_generated` | `true` for device code the compiler wrote, such as a copy constructor the class does not declare; it has no `source.<ext>` or `end_line`, and `line` is where the debug info puts it, a line naming the class |
@@ -299,11 +299,11 @@ jq -r '.[] | "\(.kernel) x\(.count): " + ([.call_path[].function] | join(" -> ")
   xsbench-small-unionized/launches.json
 
 # Call graph of one program.
-jq -r '.name as $f | .calls[]? | "\($f) -> \(.function) @\(.line)"' \
+jq -r '.label as $f | .calls[]? | "\($f) -> \(.function) @\(.line)"' \
   xsbench-small-unionized/files/*/*/function.json
 
 # Loop nests and IR size per function.
-jq -r 'select(.body) | "\(.name): depth \([.. | objects | select(.loop) | .depth] | max // 0), "
+jq -r 'select(.body) | "\(.label): depth \([.. | objects | select(.loop) | .depth] | max // 0), "
   + "\([.. | objects | select(.block) | .instructions] | add) IR instructions"' \
   xsbench-small-unionized/files/*/*/function.json
 ```
@@ -313,7 +313,9 @@ graph tools. Node ids are paths in the database (`#loop:`, `#block:` and
 `#instance:` name the parts of a function), and edge kinds are `contains`,
 `calls`, `launches` and `has_instance`. A function's `file` and a call edge's
 `call_file` are the id of a `source_file` node, whose `source` is its copy of
-the file. Each program directory also has a `graph.json` with only that
+the file. Every node has a readable `label`: a function's demangled name (its
+linkage name is `symbol`), a file's name, the program's directory, an
+instance's dynamic hash, or a loop's or block's IR name. Each program directory also has a `graph.json` with only that
 program's nodes and edges, under the same ids:
 
 ```python

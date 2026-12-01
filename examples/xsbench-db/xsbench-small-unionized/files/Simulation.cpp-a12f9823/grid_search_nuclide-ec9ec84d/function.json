@@ -1,6 +1,6 @@
 {
   "kind": "device",
-  "name": "grid_search_nuclide(long, double, NuclideGridPoint*, long, long)",
+  "label": "grid_search_nuclide(long, double, NuclideGridPoint*, long, long)",
   "symbol": "_Z19grid_search_nuclideldP16NuclideGridPointll",
   "sha1": "ec9ec84dfe1b877d6b88166ac38623131ea7f36e",
   "file": "files/Simulation.cpp-a12f9823",

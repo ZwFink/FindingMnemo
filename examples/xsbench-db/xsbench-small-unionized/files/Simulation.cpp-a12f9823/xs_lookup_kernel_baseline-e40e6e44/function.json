@@ -1,6 +1,6 @@
 {
   "kind": "kernel",
-  "name": "xs_lookup_kernel_baseline(Inputs, SimulationData)",
+  "label": "xs_lookup_kernel_baseline(Inputs, SimulationData)",
   "symbol": "_Z25xs_lookup_kernel_baseline6Inputs14SimulationData",
   "sha1": "e40e6e4476b079cdf93420d8b3983b908e09cf94",
   "file": "files/Simulation.cpp-a12f9823",
