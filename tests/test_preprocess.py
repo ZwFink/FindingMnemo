@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 import shutil
@@ -1053,29 +1054,35 @@ def test_export_writes_files_mneme_did_not_copy(tmp_path):
     prog.edges, prog.runtime = {}, set()
     _write_program(prog, str(tmp_path / "db"))
 
-    def file_dir(name):
-        files = tmp_path / "db" / "files" / name
+    def file_dir(path):
+        files = tmp_path / "db" / prog.file_dirs[path]
         return json.loads((files / "file.json").read_text()), files
 
-    info, files = file_dir("app.hip")
-    assert info == {"original_path": unit.file, "source_copied": "export"}
+    def sha1(data):
+        return hashlib.sha1(data).hexdigest()
+
+    info, files = file_dir(unit.file)
+    assert info == {"sha1": sha1(app.encode()), "original_path": [unit.file],
+                    "source_copied": "export"}
     assert (files / "source.hip").read_bytes() == app.encode()
     lam = next(fn for fn in prog.functions.values() if fn.display_name == "operator()")
     assert (tmp_path / "db" / lam.path / "source.hip").exists()
-    info, files = file_dir("forall.h")
-    assert info == {"original_path": header, "source_copied": "record"}
+    info, files = file_dir(header)
+    assert info == {"sha1": sha1(b"// Mneme's copy\n"), "original_path": [header],
+                    "source_copied": "record"}
     assert (files / "source.h").read_text() == "// Mneme's copy\n"
     # Files with only host code are copied too, without a device view to
     # check them against.
-    info, files = file_dir("main.cpp")
-    assert info == {"original_path": host.file, "source_copied": "export-unchecked"}
+    info, files = file_dir(host.file)
+    assert info == {"sha1": sha1(b"int main() {}\n"), "original_path": [host.file],
+                    "source_copied": "export-unchecked"}
     assert (files / "source.cpp").read_text() == "int main() {}\n"
-    info, files = file_dir("gone.cpp")
-    assert info == {"original_path": gone.file}
+    info, files = file_dir(gone.file)
+    assert info == {"sha1": sha1(gone.file.encode()), "original_path": [gone.file]}
     assert sorted(p.name for p in files.iterdir()) == ["file.json", gone.path.split("/")[-1]]
     # Functions name their file by its directory in the database.
     fn = json.loads((tmp_path / "db" / lam.path / "function.json").read_text())
-    assert fn["file"] == "files/app.hip"
+    assert fn["file"] == prog.file_dirs[unit.file]
 
 
 @needs_clang

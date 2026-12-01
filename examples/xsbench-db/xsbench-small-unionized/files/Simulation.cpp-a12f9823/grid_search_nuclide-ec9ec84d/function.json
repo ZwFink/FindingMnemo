@@ -2,19 +2,20 @@
   "kind": "device",
   "name": "grid_search_nuclide(long, double, NuclideGridPoint*, long, long)",
   "symbol": "_Z19grid_search_nuclideldP16NuclideGridPointll",
-  "file": "files/Simulation.cpp",
+  "sha1": "ec9ec84dfe1b877d6b88166ac38623131ea7f36e",
+  "file": "files/Simulation.cpp-a12f9823",
   "line": 270,
   "end_line": 290,
   "source_arch": "gfx942",
   "called_by": [
     {
       "function": "calculate_micro_xs(double, int, long, long, double*, int*, NuclideGridPoint*, long, double*, int, int)",
-      "at": "files/Simulation.cpp/calculate_micro_xs-ff3c2828",
+      "at": "files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
       "line": 122
     },
     {
       "function": "calculate_micro_xs(double, int, long, long, double*, int*, NuclideGridPoint*, long, double*, int, int)",
-      "at": "files/Simulation.cpp/calculate_micro_xs-ff3c2828",
+      "at": "files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
       "line": 163
     }
   ],

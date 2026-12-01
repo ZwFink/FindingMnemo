@@ -10,8 +10,8 @@ a directory tree that mirrors the program hierarchy, so it can be browsed with
     <db>/<program>/files/<source file>/<function>/function.json, ir.ll, ...
 
 Paths in the database are relative to it. Source files are named by their
-directory (``files/<source file>``), which holds a copy of the file; only
-``file.json`` keeps the file's original path. Mneme records and snapshots are
+directory (``files/<source file>-<hash>``), which holds a copy of the file;
+only ``file.json`` keeps the file's original paths. Mneme records and snapshots are
 relative to the program's ``run_dir``. Each program's ``graph.json`` is its
 part of the database's, with the same node ids.
 
@@ -66,6 +66,8 @@ class _Function:
     unit: Optional[preprocess.CompileUnit] = None
     # Directory relative to the program directory, assigned before writing.
     path: str = ""
+    sha1: str = ""
+    file_sha1: str = ""
 
 
 @dataclass
@@ -163,6 +165,7 @@ class _Program:
 
     def add_edge(self, caller: _Function, callee: _Function, origin: str,
                  file=None, line=None, launches=None):
+        file = os.path.normpath(file) if file else None
         key = (caller.kind, caller.name, callee.kind, callee.name, origin, file, line)
         edge = self.edges.get(key)
         if edge is None:
@@ -403,6 +406,13 @@ def _unique(path: str, used: set) -> str:
     return candidate
 
 
+def _sha1(data) -> str:
+    return hashlib.sha1(data if isinstance(data, bytes) else data.encode()).hexdigest()
+
+
+_UNKNOWN = "_unknown"
+
+
 def _recorded_copy(execution: RecordedExecution) -> Optional[str]:
     """The copy `mneme record --copy-source` made of the kernel's file, if it
     is usable. kernel_source() falls back to the original file when there is
@@ -421,57 +431,103 @@ def _referenced_files(prog: _Program) -> set:
     return {os.path.normpath(f) for f in files if f}
 
 
-def _assign_paths(prog: _Program, other_files: Iterable[str] = ()) -> Dict[Optional[str], str]:
-    """Give each function a directory and each file a ``files/`` directory,
-    including ``other_files``, which only call sites name."""
-    file_dirs: Dict[Optional[str], str] = {}
-    used: set = set()
+def _stored_source(prog: _Program, path: str) -> Optional[str]:
+    """The file whose bytes the database stores for ``path``: Mneme's copy,
+    else the original file, if it can be read."""
+    if path in prog.source_copies:
+        return prog.source_copies[path]
+    if os.path.isabs(path) and os.path.isfile(path):
+        return path
+    return None
 
-    def add_file(file):
-        base = os.path.basename(file) if file else "_unknown"
-        file_dirs[file] = _unique(f"files/{_safe_name(base)}", used)
-        # The file's own entries, which a function such as source::hip
-        # would otherwise be named after.
-        used.update(f"{file_dirs[file]}/{name}" for name in ("file.json", _source_name(file)))
 
-    order = sorted(prog.functions.values(), key=lambda f: (f.file or "", f.line or 0, f.name))
+def _check_prefixes(entries: Iterable[Tuple[str, str]], where: str) -> None:
+    """Fail if two different hashes in one directory share their first 8 digits."""
+    seen: Dict[str, Tuple[str, str]] = {}
+    for sha1, name in entries:
+        other = seen.setdefault(sha1[:8], (sha1, name))
+        if other[0] != sha1:
+            raise SystemExit(f"findingmnemo export: {other[1]} and {name} in {where} have hashes "
+                             f"that start with the same 8 digits")
+
+
+def _assign_paths(functions: Iterable[_Function], files: Dict[str, set]) -> Dict[str, str]:
+    """Name each file's directory, by file SHA-1, and set each function's
+    path and SHA-1. ``files`` maps a file SHA-1 to the paths with it."""
+    dirs = {}
+    for sha1, paths in files.items():
+        named = sorted(p for p in paths if p)
+        base = os.path.basename(named[0]) if named else _UNKNOWN
+        dirs[sha1] = f"files/{_safe_name(base)}-{sha1[:8]}"
+    _check_prefixes(((sha1, d) for sha1, d in dirs.items()), "files")
+    order = sorted(functions, key=lambda f: (f.file or "", f.line or 0, f.name))
     lambda_lines = _lambda_lines(order)
+    by_dir: Dict[str, list] = {}
     for fn in order:
-        if fn.file not in file_dirs:
-            add_file(fn.file)
-        # The symbol's hash tells apart overloads and template instances.
-        symbol = hashlib.sha1(fn.name.encode()).hexdigest()[:8]
-        fn.path = _unique(f"{file_dirs[fn.file]}/{_dir_name(fn, lambda_lines)}-{symbol}", used)
-    for file in sorted(set(other_files) - set(file_dirs)):
-        add_file(file)
-    return file_dirs
+        fn.sha1 = _sha1(f"{fn.kind}\0{fn.name}\0{fn.file_sha1}")
+        fn.path = f"{dirs[fn.file_sha1]}/{_dir_name(fn, lambda_lines)}-{fn.sha1[:8]}"
+        by_dir.setdefault(dirs[fn.file_sha1], []).append((fn.sha1, fn.path))
+    for d, entries in by_dir.items():
+        _check_prefixes(entries, d)
+    return dirs
 
 
 class _Names:
-    """Function and file directories, shared by the programs of a database."""
+    """Function and file directories, shared by the programs of a database.
+
+    A file is identified by the SHA-1 of the bytes the database stores for it,
+    so identical copies of a file share a directory; a file with no stored
+    bytes by the SHA-1 of its path. A function is identified by its kind,
+    symbol and file SHA-1."""
 
     def __init__(self):
         self.functions: Dict[tuple, _Function] = {}
-        self.files: set = set()
-        self.file_dirs: Optional[Dict[Optional[str], str]] = None
+        # File SHA-1 -> its original paths.
+        self.files: Dict[str, set] = {}
+        self.dirs: Optional[Dict[str, str]] = None
+        self._stored: Dict[str, str] = {}
+
+    def _file_sha1(self, prog: _Program, path: Optional[str]) -> str:
+        if path is None:
+            return _sha1(_UNKNOWN)
+        source = _stored_source(prog, path)
+        if source is None:
+            return _sha1(path)
+        if source not in self._stored:
+            with open(source, "rb") as f:
+                self._stored[source] = _sha1(f.read())
+        return self._stored[source]
+
+    def _file_hashes(self, prog: _Program) -> Dict[Optional[str], str]:
+        paths = {fn.file for fn in prog.functions.values()} | _referenced_files(prog)
+        return {path: self._file_sha1(prog, path) for path in paths}
 
     def add(self, prog) -> "_Names":
+        hashes = self._file_hashes(prog)
+        for path, sha1 in hashes.items():
+            self.files.setdefault(sha1, set()).add(path)
         for fn in prog.functions.values():
-            known = self.functions.setdefault((fn.kind, fn.name, fn.file),
-                                              replace(fn, ir_fn=None, kernel=None, unit=None))
+            sha1 = hashes[fn.file]
+            known = self.functions.setdefault(
+                (fn.kind, fn.name, sha1),
+                replace(fn, ir_fn=None, kernel=None, unit=None, file_sha1=sha1))
             if known.line is None:
                 known.line = fn.line
-        self.files |= _referenced_files(prog)
         return self
 
     def apply(self, prog) -> Dict[Optional[str], str]:
-        """Set the program's function paths; return the directories of its files."""
-        if self.file_dirs is None:
-            self.file_dirs = _assign_paths(self, self.files)
+        """Set the program's function paths; return the directories of its
+        files, by path, and set ``prog.file_sha1``."""
+        if self.dirs is None:
+            self.dirs = _assign_paths(self.functions.values(), self.files)
+        prog.file_sha1 = self._file_hashes(prog)
+        for path, sha1 in prog.file_sha1.items():
+            if sha1 not in self.dirs:
+                raise SystemExit(f"findingmnemo export: {path} changed during the export")
         for fn in prog.functions.values():
-            fn.path = self.functions[(fn.kind, fn.name, fn.file)].path
-        own = {fn.file for fn in prog.functions.values()} | _referenced_files(prog)
-        return {file: d for file, d in self.file_dirs.items() if file in own}
+            known = self.functions[(fn.kind, fn.name, prog.file_sha1[fn.file])]
+            fn.path, fn.sha1, fn.file_sha1 = known.path, known.sha1, known.file_sha1
+        return {path: self.dirs[sha1] for path, sha1 in prog.file_sha1.items()}
 
 
 def _last_line(fn: ir.Function) -> Optional[int]:
@@ -607,7 +663,7 @@ def _write_function(prog: _Program, fn: _Function, source: Optional[str], source
     fn_dir = os.path.join(out, fn.path)
     os.makedirs(fn_dir, exist_ok=True)
     k = fn.kernel
-    data = {"kind": fn.kind, "name": fn.display_name, "symbol": fn.name}
+    data = {"kind": fn.kind, "name": fn.display_name, "symbol": fn.name, "sha1": fn.sha1}
     for key, value in (("file", prog.file_ref(fn.file)), ("line", fn.line),
                        ("end_line", fn.end_line)):
         if value is not None:
@@ -655,10 +711,25 @@ def _write_function(prog: _Program, fn: _Function, source: Optional[str], source
             } for dyn_hash, inst in k.record["instances"].items()])
 
 
+def _merge_edges(prog: _Program) -> None:
+    """Merge edges whose call sites are in identical copies of a file."""
+    merged: Dict[tuple, _Edge] = {}
+    for e in prog.edges.values():
+        key = (e.caller.kind, e.caller.name, e.callee.kind, e.callee.name, e.origin,
+               prog.file_ref(e.file), e.line)
+        if key not in merged:
+            merged[key] = e
+        elif e.launches is not None:
+            merged[key] = replace(merged[key], launches=merged[key].launches + e.launches)
+    prog.edges = merged
+
+
 def _write_program(prog: _Program, out: str, names: Optional[_Names] = None) -> None:
+    names = names or _Names().add(prog)
     # Source file -> its directory in the program directory, and file
     # directory -> its copy of the file, relative to the program directory.
-    file_dirs = prog.file_dirs = (names or _Names().add(prog)).apply(prog)
+    file_dirs = prog.file_dirs = names.apply(prog)
+    _merge_edges(prog)
     prog.file_sources = {}
     prog.build_views()
     sources = {key: _function_source(prog, fn) for key, fn in prog.functions.items()}
@@ -686,15 +757,26 @@ def _write_program(prog: _Program, out: str, names: Optional[_Names] = None) -> 
                        "file": prog.file_ref(f.file), "line": f.line} for f in p.frames],
     } for p in prog.launch_paths])
     recorded_at = prog.run.get("recorded_at")
-    for path, file_dir in file_dirs.items():
+    # Identical copies of a file share its directory.
+    copies: Dict[str, List[Optional[str]]] = {}
+    for path, sha1 in prog.file_sha1.items():
+        copies.setdefault(sha1, []).append(path)
+    prog.dir_sha1 = {}
+    for sha1, paths in sorted(copies.items()):
+        file_dir = names.dirs[sha1]
+        prog.dir_sha1[file_dir] = sha1
         os.makedirs(os.path.join(out, file_dir))
-        file_info = {"original_path": path}
-        source_rel = f"{file_dir}/{_source_name(path)}"
+        file_info = {"sha1": sha1,
+                     "original_path": sorted(p for p in names.files[sha1] if p)}
+        named = sorted(p for p in paths if p)
+        source_rel = f"{file_dir}/{_source_name(named[0] if named else None)}"
         source = os.path.join(out, source_rel)
-        view = prog.file_view(path)
-        if path in prog.source_copies:
+        copy = next((prog.source_copies[p] for p in named if p in prog.source_copies), None)
+        view = next((v for v in map(prog.file_view, named) if v), None)
+        original = next((p for p in named if _stored_source(prog, p)), None)
+        if copy:
             file_info["source_copied"] = "record"
-            shutil.copyfile(prog.source_copies[path], source)
+            shutil.copyfile(copy, source)
         elif view:
             # Mneme copies only the file that defines each kernel, so device
             # code elsewhere, such as an application lambda that a library
@@ -702,15 +784,18 @@ def _write_program(prog: _Program, out: str, names: Optional[_Names] = None) -> 
             file_info["source_copied"] = "export"
             with open(source, "w", newline="") as f:
                 f.write("".join(view.lines))
-        elif path and os.path.isabs(path) and os.path.isfile(path):
+        elif original:
             # Host code, and files only call sites name, have no device view
             # to check the file against, so it may have changed since.
             file_info["source_copied"] = "export-unchecked"
-            if recorded_at and (datetime.datetime.fromtimestamp(os.path.getmtime(path))
+            if recorded_at and (datetime.datetime.fromtimestamp(os.path.getmtime(original))
                                 > datetime.datetime.fromisoformat(recorded_at)):
                 file_info["modified_after_recording"] = True
-            shutil.copyfile(path, source)
+            shutil.copyfile(original, source)
         if "source_copied" in file_info:
+            with open(source, "rb") as f:
+                if _sha1(f.read()) != sha1:
+                    raise SystemExit(f"findingmnemo export: {named[0]} changed during the export")
             prog.file_sources[file_dir] = source_rel
         _write_json(os.path.join(out, file_dir, "file.json"), file_info)
     for key, fn in prog.functions.items():
@@ -739,14 +824,14 @@ def _graph(prog: _Program, nodes: list, edges: list) -> None:
     node(prog.dir, "program", prog.name, arguments=prog.run["arguments"], gpu_arch=prog.gpu_arch,
          hostname=prog.run.get("hostname"))
     functions = list(prog.functions.values())
-    for file_dir in sorted(prog.file_dirs.values()):
+    for file_dir in sorted(set(prog.file_dirs.values())):
         source = prog.file_sources.get(file_dir)
         node(f"{prog.dir}/{file_dir}", "source_file", os.path.basename(file_dir),
-             source=f"{prog.dir}/{source}" if source else None)
+             sha1=prog.dir_sha1[file_dir], source=f"{prog.dir}/{source}" if source else None)
         edge(prog.dir, f"{prog.dir}/{file_dir}", "contains")
 
     for fn in functions:
-        attrs = {"name": fn.name, "file": file_id(fn.file), "line": fn.line}
+        attrs = {"name": fn.name, "sha1": fn.sha1, "file": file_id(fn.file), "line": fn.line}
         if fn.end_line:
             attrs["end_line"] = fn.end_line
         if fn.kernel and fn.kernel.code.instructions:

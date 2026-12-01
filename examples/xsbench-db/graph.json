@@ -16,29 +16,32 @@
    "hostname": "tuolumne1024"
   },
   {
-   "id": "xsbench-small-unionized/files/Main.cpp",
+   "id": "xsbench-small-unionized/files/Main.cpp-9bd38710",
    "kind": "source_file",
-   "label": "Main.cpp",
-   "source": "xsbench-small-unionized/files/Main.cpp/source.cpp"
+   "label": "Main.cpp-9bd38710",
+   "sha1": "9bd3871091a1d8b866dcb7ad0dcad830849d5107",
+   "source": "xsbench-small-unionized/files/Main.cpp-9bd38710/source.cpp"
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "kind": "source_file",
-   "label": "Simulation.cpp",
-   "source": "xsbench-small-unionized/files/Simulation.cpp/source.cpp"
+   "label": "Simulation.cpp-a12f9823",
+   "sha1": "a12f98236761b457d7620ca75033eec751b12ccc",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/source.cpp"
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
    "kind": "kernel_function",
    "label": "xs_lookup_kernel_baseline(Inputs, SimulationData)",
    "name": "_Z25xs_lookup_kernel_baseline6Inputs14SimulationData",
-   "file": "xsbench-small-unionized/files/Simulation.cpp",
+   "sha1": "e40e6e4476b079cdf93420d8b3983b908e09cf94",
+   "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "line": 50,
    "end_line": 105,
    "isa_instructions": 814
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f#instance:18336829354283970353",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#instance:18336829354283970353",
    "kind": "kernel_instance",
    "label": "18336829354283970353",
    "grid": [
@@ -55,13 +58,13 @@
    "occurrences": 1
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f#loop:for.cond",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#loop:for.cond",
    "kind": "loop",
    "label": "for.cond",
    "depth": 1
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f#block:entry",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#block:entry",
    "kind": "basic_block",
    "label": "entry",
    "instructions": 52,
@@ -69,7 +72,7 @@
    "last_line": 55
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f#block:if.then",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#block:if.then",
    "kind": "basic_block",
    "label": "if.then",
    "instructions": 1,
@@ -77,7 +80,7 @@
    "last_line": 56
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f#block:if.end",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#block:if.end",
    "kind": "basic_block",
    "label": "if.end",
    "instructions": 12,
@@ -85,7 +88,7 @@
    "last_line": 96
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f#block:for.cond",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#block:for.cond",
    "kind": "basic_block",
    "label": "for.cond",
    "instructions": 5,
@@ -93,7 +96,7 @@
    "last_line": 96
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f#block:for.cond.cleanup",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#block:for.cond.cleanup",
    "kind": "basic_block",
    "label": "for.cond.cleanup",
    "instructions": 8,
@@ -101,7 +104,7 @@
    "last_line": 105
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f#block:for.body",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#block:for.body",
    "kind": "basic_block",
    "label": "for.body",
    "instructions": 5,
@@ -109,7 +112,7 @@
    "last_line": 98
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f#block:if.then10",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#block:if.then10",
    "kind": "basic_block",
    "label": "if.then10",
    "instructions": 1,
@@ -117,7 +120,7 @@
    "last_line": 102
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f#block:for.inc",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#block:for.inc",
    "kind": "basic_block",
    "label": "for.inc",
    "instructions": 4,
@@ -125,7 +128,7 @@
    "last_line": 96
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f#block:cleanup",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#block:cleanup",
    "kind": "basic_block",
    "label": "cleanup",
    "instructions": 1,
@@ -133,16 +136,17 @@
    "last_line": 105
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/fast_forward_LCG-c9286ad1",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/fast_forward_LCG-49a95128",
    "kind": "device_function",
    "label": "fast_forward_LCG(unsigned long, unsigned long)",
    "name": "_Z16fast_forward_LCGmm",
-   "file": "xsbench-small-unionized/files/Simulation.cpp",
+   "sha1": "49a9512832182f0f6ceda381feedec74bed9d97f",
+   "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "line": 342,
    "end_line": 368
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/fast_forward_LCG-c9286ad1#block:entry",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/fast_forward_LCG-49a95128#block:entry",
    "kind": "basic_block",
    "label": "entry",
    "instructions": 2,
@@ -150,7 +154,7 @@
    "last_line": 354
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/fast_forward_LCG-c9286ad1#block:while.cond",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/fast_forward_LCG-49a95128#block:while.cond",
    "kind": "basic_block",
    "label": "while.cond",
    "instructions": 7,
@@ -158,7 +162,7 @@
    "last_line": 354
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/fast_forward_LCG-c9286ad1#block:while.body",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/fast_forward_LCG-49a95128#block:while.body",
    "kind": "basic_block",
    "label": "while.body",
    "instructions": 3,
@@ -166,7 +170,7 @@
    "last_line": 356
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/fast_forward_LCG-c9286ad1#block:if.then",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/fast_forward_LCG-49a95128#block:if.then",
    "kind": "basic_block",
    "label": "if.then",
    "instructions": 4,
@@ -174,7 +178,7 @@
    "last_line": 360
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/fast_forward_LCG-c9286ad1#block:if.end",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/fast_forward_LCG-49a95128#block:if.end",
    "kind": "basic_block",
    "label": "if.end",
    "instructions": 7,
@@ -182,7 +186,7 @@
    "last_line": 364
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/fast_forward_LCG-c9286ad1#block:while.end",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/fast_forward_LCG-49a95128#block:while.end",
    "kind": "basic_block",
    "label": "while.end",
    "instructions": 4,
@@ -190,16 +194,17 @@
    "last_line": 367
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/LCG_random_double-9be46cdf",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/LCG_random_double-43d05c98",
    "kind": "device_function",
    "label": "LCG_random_double(unsigned long*)",
    "name": "_Z17LCG_random_doublePm",
-   "file": "xsbench-small-unionized/files/Simulation.cpp",
+   "sha1": "43d05c98552d8027f1ffb2b716303a56d8089056",
+   "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "line": 332,
    "end_line": 340
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/LCG_random_double-9be46cdf#block:entry",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/LCG_random_double-43d05c98#block:entry",
    "kind": "basic_block",
    "label": "entry",
    "instructions": 8,
@@ -207,28 +212,29 @@
    "last_line": 339
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5",
    "kind": "device_function",
    "label": "pick_mat(unsigned long*)",
    "name": "_Z8pick_matPm",
-   "file": "xsbench-small-unionized/files/Simulation.cpp",
+   "sha1": "0b3bfee567fd47baee96812ad420ebd00ba9f3df",
+   "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "line": 293,
    "end_line": 330
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#loop:for.cond",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#loop:for.cond",
    "kind": "loop",
    "label": "for.cond",
    "depth": 1
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#loop:for.cond12",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#loop:for.cond12",
    "kind": "loop",
    "label": "for.cond12",
    "depth": 2
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:entry",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:entry",
    "kind": "basic_block",
    "label": "entry",
    "instructions": 29,
@@ -236,7 +242,7 @@
    "last_line": 320
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:for.cond",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:for.cond",
    "kind": "basic_block",
    "label": "for.cond",
    "instructions": 4,
@@ -244,7 +250,7 @@
    "last_line": 320
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:for.cond.cleanup",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:for.cond.cleanup",
    "kind": "basic_block",
    "label": "for.cond.cleanup",
    "instructions": 1,
@@ -252,7 +258,7 @@
    "last_line": 320
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:for.body",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:for.body",
    "kind": "basic_block",
    "label": "for.body",
    "instructions": 1,
@@ -260,7 +266,7 @@
    "last_line": 323
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:for.cond12",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:for.cond12",
    "kind": "basic_block",
    "label": "for.cond12",
    "instructions": 4,
@@ -268,7 +274,7 @@
    "last_line": 323
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:for.cond.cleanup14",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:for.cond.cleanup14",
    "kind": "basic_block",
    "label": "for.cond.cleanup14",
    "instructions": 2,
@@ -276,7 +282,7 @@
    "last_line": 325
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:for.body15",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:for.body15",
    "kind": "basic_block",
    "label": "for.body15",
    "instructions": 6,
@@ -284,7 +290,7 @@
    "last_line": 324
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:if.then",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:if.then",
    "kind": "basic_block",
    "label": "if.then",
    "instructions": 1,
@@ -292,7 +298,7 @@
    "last_line": 326
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:if.end",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:if.end",
    "kind": "basic_block",
    "label": "if.end",
    "instructions": 1,
@@ -300,7 +306,7 @@
    "last_line": 327
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:cleanup",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:cleanup",
    "kind": "basic_block",
    "label": "cleanup",
    "instructions": 4,
@@ -308,7 +314,7 @@
    "last_line": null
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:for.inc18",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:for.inc18",
    "kind": "basic_block",
    "label": "for.inc18",
    "instructions": 2,
@@ -316,7 +322,7 @@
    "last_line": 320
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:cleanup19",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:cleanup19",
    "kind": "basic_block",
    "label": "cleanup19",
    "instructions": 4,
@@ -324,7 +330,7 @@
    "last_line": null
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:for.end21",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:for.end21",
    "kind": "basic_block",
    "label": "for.end21",
    "instructions": 1,
@@ -332,7 +338,7 @@
    "last_line": 329
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:cleanup22",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:cleanup22",
    "kind": "basic_block",
    "label": "cleanup22",
    "instructions": 3,
@@ -340,34 +346,35 @@
    "last_line": 330
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6",
    "kind": "device_function",
    "label": "calculate_macro_xs(double, int, long, long, int*, double*, double*, int*, NuclideGridPoint*, int*, double*, int, int, int)",
    "name": "_Z18calculate_macro_xsdillPiPdS0_S_P16NuclideGridPointS_S0_iii",
-   "file": "xsbench-small-unionized/files/Simulation.cpp",
+   "sha1": "dbb0c5b6f218e6f55b72f31280fe4b6a146e3d64",
+   "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "line": 193,
    "end_line": 242
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#loop:for.cond7",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#loop:for.cond7",
    "kind": "loop",
    "label": "for.cond7",
    "depth": 1
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#loop:for.cond22",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#loop:for.cond22",
    "kind": "loop",
    "label": "for.cond22",
    "depth": 2
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#loop:for.cond",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#loop:for.cond",
    "kind": "loop",
    "label": "for.cond",
    "depth": 1
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:entry",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:entry",
    "kind": "basic_block",
    "label": "entry",
    "instructions": 3,
@@ -375,7 +382,7 @@
    "last_line": 205
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:for.cond",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:for.cond",
    "kind": "basic_block",
    "label": "for.cond",
    "instructions": 3,
@@ -383,7 +390,7 @@
    "last_line": 205
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:for.cond.cleanup",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:for.cond.cleanup",
    "kind": "basic_block",
    "label": "for.cond.cleanup",
    "instructions": 2,
@@ -391,7 +398,7 @@
    "last_line": 213
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:for.body",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:for.body",
    "kind": "basic_block",
    "label": "for.body",
    "instructions": 5,
@@ -399,7 +406,7 @@
    "last_line": 206
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:if.then",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:if.then",
    "kind": "basic_block",
    "label": "if.then",
    "instructions": 3,
@@ -407,7 +414,7 @@
    "last_line": 214
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:if.else",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:if.else",
    "kind": "basic_block",
    "label": "if.else",
    "instructions": 2,
@@ -415,7 +422,7 @@
    "last_line": 215
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:if.then3",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:if.then3",
    "kind": "basic_block",
    "label": "if.then3",
    "instructions": 5,
@@ -423,7 +430,7 @@
    "last_line": 219
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:if.end6",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:if.end6",
    "kind": "basic_block",
    "label": "if.end6",
    "instructions": 2,
@@ -431,7 +438,7 @@
    "last_line": 231
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:for.cond7",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:for.cond7",
    "kind": "basic_block",
    "label": "for.cond7",
    "instructions": 6,
@@ -439,7 +446,7 @@
    "last_line": 231
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:for.cond.cleanup11",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:for.cond.cleanup11",
    "kind": "basic_block",
    "label": "for.cond.cleanup11",
    "instructions": 1,
@@ -447,7 +454,7 @@
    "last_line": 242
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:for.body13",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:for.body13",
    "kind": "basic_block",
    "label": "for.body13",
    "instructions": 11,
@@ -455,7 +462,7 @@
    "last_line": 239
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:for.cond22",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:for.cond22",
    "kind": "basic_block",
    "label": "for.cond22",
    "instructions": 3,
@@ -463,7 +470,7 @@
    "last_line": 239
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:for.cond.cleanup24",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:for.cond.cleanup24",
    "kind": "basic_block",
    "label": "for.cond.cleanup24",
    "instructions": 3,
@@ -471,7 +478,7 @@
    "last_line": 241
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:for.body25",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:for.body25",
    "kind": "basic_block",
    "label": "for.body25",
    "instructions": 10,
@@ -479,22 +486,23 @@
    "last_line": 240
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/grid_search-5a87537c",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39",
    "kind": "device_function",
    "label": "grid_search(long, double, double*)",
    "name": "_Z11grid_searchldPd",
-   "file": "xsbench-small-unionized/files/Simulation.cpp",
+   "sha1": "8b253c39f3d7158b93a9ee6a459f66bbbafc07ba",
+   "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "line": 247,
    "end_line": 267
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/grid_search-5a87537c#loop:while.cond",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39#loop:while.cond",
    "kind": "loop",
    "label": "while.cond",
    "depth": 1
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/grid_search-5a87537c#block:entry",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39#block:entry",
    "kind": "basic_block",
    "label": "entry",
    "instructions": 2,
@@ -502,7 +510,7 @@
    "last_line": 254
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/grid_search-5a87537c#block:while.cond",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39#block:while.cond",
    "kind": "basic_block",
    "label": "while.cond",
    "instructions": 5,
@@ -510,7 +518,7 @@
    "last_line": 254
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/grid_search-5a87537c#block:while.body",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39#block:while.body",
    "kind": "basic_block",
    "label": "while.body",
    "instructions": 6,
@@ -518,7 +526,7 @@
    "last_line": 258
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/grid_search-5a87537c#block:if.then",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39#block:if.then",
    "kind": "basic_block",
    "label": "if.then",
    "instructions": 1,
@@ -526,7 +534,7 @@
    "last_line": 259
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/grid_search-5a87537c#block:if.else",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39#block:if.else",
    "kind": "basic_block",
    "label": "if.else",
    "instructions": 1,
@@ -534,7 +542,7 @@
    "last_line": null
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/grid_search-5a87537c#block:if.end",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39#block:if.end",
    "kind": "basic_block",
    "label": "if.end",
    "instructions": 4,
@@ -542,7 +550,7 @@
    "last_line": 263
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/grid_search-5a87537c#block:while.end",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39#block:while.end",
    "kind": "basic_block",
    "label": "while.end",
    "instructions": 1,
@@ -550,16 +558,17 @@
    "last_line": 266
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
    "kind": "device_function",
    "label": "calculate_micro_xs(double, int, long, long, double*, int*, NuclideGridPoint*, long, double*, int, int)",
    "name": "_Z18calculate_micro_xsdillPdPiP16NuclideGridPointlS_ii",
-   "file": "xsbench-small-unionized/files/Simulation.cpp",
+   "sha1": "9b91688f8048cff6945686f28c8bd5f0299dd466",
+   "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "line": 108,
    "end_line": 190
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:entry",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:entry",
    "kind": "basic_block",
    "label": "entry",
    "instructions": 2,
@@ -567,7 +576,7 @@
    "last_line": 119
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.then",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.then",
    "kind": "basic_block",
    "label": "if.then",
    "instructions": 7,
@@ -575,7 +584,7 @@
    "last_line": 126
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.then3",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.then3",
    "kind": "basic_block",
    "label": "if.then3",
    "instructions": 4,
@@ -583,7 +592,7 @@
    "last_line": 127
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.else",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.else",
    "kind": "basic_block",
    "label": "if.else",
    "instructions": 3,
@@ -591,7 +600,7 @@
    "last_line": 129
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.else12",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.else12",
    "kind": "basic_block",
    "label": "if.else12",
    "instructions": 2,
@@ -599,7 +608,7 @@
    "last_line": 131
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.then14",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.then14",
    "kind": "basic_block",
    "label": "if.then14",
    "instructions": 9,
@@ -607,7 +616,7 @@
    "last_line": 135
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.then22",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.then22",
    "kind": "basic_block",
    "label": "if.then22",
    "instructions": 5,
@@ -615,7 +624,7 @@
    "last_line": 136
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.else33",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.else33",
    "kind": "basic_block",
    "label": "if.else33",
    "instructions": 4,
@@ -623,7 +632,7 @@
    "last_line": 138
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.else44",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.else44",
    "kind": "basic_block",
    "label": "if.else44",
    "instructions": 9,
@@ -631,7 +640,7 @@
    "last_line": 147
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.then52",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.then52",
    "kind": "basic_block",
    "label": "if.then52",
    "instructions": 3,
@@ -639,7 +648,7 @@
    "last_line": 148
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.else55",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.else55",
    "kind": "basic_block",
    "label": "if.else55",
    "instructions": 7,
@@ -647,7 +656,7 @@
    "last_line": 150
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.end62",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.end62",
    "kind": "basic_block",
    "label": "if.end62",
    "instructions": 12,
@@ -655,7 +664,7 @@
    "last_line": 158
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.then75",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.then75",
    "kind": "basic_block",
    "label": "if.then75",
    "instructions": 1,
@@ -663,7 +672,7 @@
    "last_line": 159
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.else76",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.else76",
    "kind": "basic_block",
    "label": "if.else76",
    "instructions": 2,
@@ -671,7 +680,7 @@
    "last_line": 160
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.then78",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.then78",
    "kind": "basic_block",
    "label": "if.then78",
    "instructions": 3,
@@ -679,7 +688,7 @@
    "last_line": 161
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.else81",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.else81",
    "kind": "basic_block",
    "label": "if.else81",
    "instructions": 4,
@@ -687,7 +696,7 @@
    "last_line": 163
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.end90",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.end90",
    "kind": "basic_block",
    "label": "if.end90",
    "instructions": 5,
@@ -695,7 +704,7 @@
    "last_line": 165
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.then94",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.then94",
    "kind": "basic_block",
    "label": "if.then94",
    "instructions": 4,
@@ -703,7 +712,7 @@
    "last_line": 166
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.else101",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.else101",
    "kind": "basic_block",
    "label": "if.else101",
    "instructions": 3,
@@ -711,7 +720,7 @@
    "last_line": 168
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.end107",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.end107",
    "kind": "basic_block",
    "label": "if.end107",
    "instructions": 2,
@@ -719,7 +728,7 @@
    "last_line": null
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.end109",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.end109",
    "kind": "basic_block",
    "label": "if.end109",
    "instructions": 52,
@@ -727,22 +736,23 @@
    "last_line": 190
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d",
    "kind": "device_function",
    "label": "grid_search_nuclide(long, double, NuclideGridPoint*, long, long)",
    "name": "_Z19grid_search_nuclideldP16NuclideGridPointll",
-   "file": "xsbench-small-unionized/files/Simulation.cpp",
+   "sha1": "ec9ec84dfe1b877d6b88166ac38623131ea7f36e",
+   "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "line": 270,
    "end_line": 290
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412#loop:while.cond",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d#loop:while.cond",
    "kind": "loop",
    "label": "while.cond",
    "depth": 1
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412#block:entry",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d#block:entry",
    "kind": "basic_block",
    "label": "entry",
    "instructions": 2,
@@ -750,7 +760,7 @@
    "last_line": 277
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412#block:while.cond",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d#block:while.cond",
    "kind": "basic_block",
    "label": "while.cond",
    "instructions": 5,
@@ -758,7 +768,7 @@
    "last_line": 277
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412#block:while.body",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d#block:while.body",
    "kind": "basic_block",
    "label": "while.body",
    "instructions": 6,
@@ -766,7 +776,7 @@
    "last_line": 281
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412#block:if.then",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d#block:if.then",
    "kind": "basic_block",
    "label": "if.then",
    "instructions": 1,
@@ -774,7 +784,7 @@
    "last_line": 282
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412#block:if.else",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d#block:if.else",
    "kind": "basic_block",
    "label": "if.else",
    "instructions": 1,
@@ -782,7 +792,7 @@
    "last_line": null
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412#block:if.end",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d#block:if.end",
    "kind": "basic_block",
    "label": "if.end",
    "instructions": 4,
@@ -790,7 +800,7 @@
    "last_line": 286
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412#block:while.end",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d#block:while.end",
    "kind": "basic_block",
    "label": "while.end",
    "instructions": 1,
@@ -798,619 +808,621 @@
    "last_line": 289
   },
   {
-   "id": "xsbench-small-unionized/files/Main.cpp/main-b28b7af6",
+   "id": "xsbench-small-unionized/files/Main.cpp-9bd38710/main-ab2650cc",
    "kind": "host_function",
    "label": "main",
    "name": "main",
-   "file": "xsbench-small-unionized/files/Main.cpp",
+   "sha1": "ab2650ccd9e520b4489782858ee9a85856fe19aa",
+   "file": "xsbench-small-unionized/files/Main.cpp-9bd38710",
    "line": 3
   },
   {
-   "id": "xsbench-small-unionized/files/Simulation.cpp/run_event_based_simulation_baseline-ee86c64a",
+   "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/run_event_based_simulation_baseline-13801dc1",
    "kind": "host_function",
    "label": "run_event_based_simulation_baseline(Inputs, SimulationData, int)",
    "name": "_Z35run_event_based_simulation_baseline6Inputs14SimulationDatai",
-   "file": "xsbench-small-unionized/files/Simulation.cpp",
+   "sha1": "13801dc1bfe7b114eadfd233e3914e23a9f77a3a",
+   "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "line": 16
   }
  ],
  "edges": [
   {
    "source": "xsbench-small-unionized",
-   "target": "xsbench-small-unionized/files/Main.cpp",
+   "target": "xsbench-small-unionized/files/Main.cpp-9bd38710",
    "kind": "contains"
   },
   {
    "source": "xsbench-small-unionized",
-   "target": "xsbench-small-unionized/files/Simulation.cpp",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f#instance:18336829354283970353",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#instance:18336829354283970353",
    "kind": "has_instance"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f#loop:for.cond",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#loop:for.cond",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f#block:entry",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#block:entry",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f#block:if.then",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#block:if.then",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f#block:if.end",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#block:if.end",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f#loop:for.cond",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f#block:for.cond",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#loop:for.cond",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#block:for.cond",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f#block:for.cond.cleanup",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#block:for.cond.cleanup",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f#loop:for.cond",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f#block:for.body",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#loop:for.cond",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#block:for.body",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f#loop:for.cond",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f#block:if.then10",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#loop:for.cond",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#block:if.then10",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f#loop:for.cond",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f#block:for.inc",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#loop:for.cond",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#block:for.inc",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f#block:cleanup",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#block:cleanup",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/fast_forward_LCG-c9286ad1",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/fast_forward_LCG-49a95128",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/fast_forward_LCG-c9286ad1",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/fast_forward_LCG-c9286ad1#block:entry",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/fast_forward_LCG-49a95128",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/fast_forward_LCG-49a95128#block:entry",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/fast_forward_LCG-c9286ad1",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/fast_forward_LCG-c9286ad1#block:while.cond",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/fast_forward_LCG-49a95128",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/fast_forward_LCG-49a95128#block:while.cond",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/fast_forward_LCG-c9286ad1",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/fast_forward_LCG-c9286ad1#block:while.body",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/fast_forward_LCG-49a95128",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/fast_forward_LCG-49a95128#block:while.body",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/fast_forward_LCG-c9286ad1",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/fast_forward_LCG-c9286ad1#block:if.then",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/fast_forward_LCG-49a95128",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/fast_forward_LCG-49a95128#block:if.then",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/fast_forward_LCG-c9286ad1",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/fast_forward_LCG-c9286ad1#block:if.end",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/fast_forward_LCG-49a95128",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/fast_forward_LCG-49a95128#block:if.end",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/fast_forward_LCG-c9286ad1",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/fast_forward_LCG-c9286ad1#block:while.end",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/fast_forward_LCG-49a95128",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/fast_forward_LCG-49a95128#block:while.end",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/LCG_random_double-9be46cdf",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/LCG_random_double-43d05c98",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/LCG_random_double-9be46cdf",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/LCG_random_double-9be46cdf#block:entry",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/LCG_random_double-43d05c98",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/LCG_random_double-43d05c98#block:entry",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#loop:for.cond",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#loop:for.cond",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#loop:for.cond",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#loop:for.cond12",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#loop:for.cond",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#loop:for.cond12",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:entry",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:entry",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#loop:for.cond",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:for.cond",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#loop:for.cond",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:for.cond",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:for.cond.cleanup",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:for.cond.cleanup",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#loop:for.cond",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:for.body",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#loop:for.cond",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:for.body",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#loop:for.cond12",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:for.cond12",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#loop:for.cond12",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:for.cond12",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#loop:for.cond",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:for.cond.cleanup14",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#loop:for.cond",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:for.cond.cleanup14",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#loop:for.cond12",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:for.body15",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#loop:for.cond12",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:for.body15",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#loop:for.cond",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:if.then",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#loop:for.cond",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:if.then",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#loop:for.cond",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:if.end",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#loop:for.cond",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:if.end",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#loop:for.cond",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:cleanup",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#loop:for.cond",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:cleanup",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#loop:for.cond",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:for.inc18",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#loop:for.cond",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:for.inc18",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:cleanup19",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:cleanup19",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:for.end21",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:for.end21",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180#block:cleanup22",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5#block:cleanup22",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#loop:for.cond7",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#loop:for.cond7",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#loop:for.cond7",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#loop:for.cond22",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#loop:for.cond7",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#loop:for.cond22",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#loop:for.cond",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#loop:for.cond",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:entry",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:entry",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#loop:for.cond",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:for.cond",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#loop:for.cond",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:for.cond",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:for.cond.cleanup",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:for.cond.cleanup",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#loop:for.cond",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:for.body",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#loop:for.cond",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:for.body",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:if.then",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:if.then",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:if.else",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:if.else",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:if.then3",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:if.then3",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:if.end6",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:if.end6",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#loop:for.cond7",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:for.cond7",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#loop:for.cond7",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:for.cond7",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:for.cond.cleanup11",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:for.cond.cleanup11",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#loop:for.cond7",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:for.body13",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#loop:for.cond7",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:for.body13",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#loop:for.cond22",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:for.cond22",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#loop:for.cond22",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:for.cond22",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#loop:for.cond7",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:for.cond.cleanup24",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#loop:for.cond7",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:for.cond.cleanup24",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#loop:for.cond22",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d#block:for.body25",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#loop:for.cond22",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6#block:for.body25",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/grid_search-5a87537c",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/grid_search-5a87537c",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/grid_search-5a87537c#loop:while.cond",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39#loop:while.cond",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/grid_search-5a87537c",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/grid_search-5a87537c#block:entry",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39#block:entry",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/grid_search-5a87537c#loop:while.cond",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/grid_search-5a87537c#block:while.cond",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39#loop:while.cond",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39#block:while.cond",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/grid_search-5a87537c#loop:while.cond",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/grid_search-5a87537c#block:while.body",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39#loop:while.cond",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39#block:while.body",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/grid_search-5a87537c#loop:while.cond",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/grid_search-5a87537c#block:if.then",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39#loop:while.cond",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39#block:if.then",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/grid_search-5a87537c#loop:while.cond",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/grid_search-5a87537c#block:if.else",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39#loop:while.cond",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39#block:if.else",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/grid_search-5a87537c#loop:while.cond",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/grid_search-5a87537c#block:if.end",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39#loop:while.cond",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39#block:if.end",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/grid_search-5a87537c",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/grid_search-5a87537c#block:while.end",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39#block:while.end",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:entry",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:entry",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.then",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.then",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.then3",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.then3",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.else",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.else",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.else12",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.else12",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.then14",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.then14",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.then22",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.then22",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.else33",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.else33",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.else44",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.else44",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.then52",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.then52",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.else55",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.else55",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.end62",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.end62",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.then75",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.then75",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.else76",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.else76",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.then78",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.then78",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.else81",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.else81",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.end90",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.end90",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.then94",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.then94",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.else101",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.else101",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.end107",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.end107",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828#block:if.end109",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f#block:if.end109",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412#loop:while.cond",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d#loop:while.cond",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412#block:entry",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d#block:entry",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412#loop:while.cond",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412#block:while.cond",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d#loop:while.cond",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d#block:while.cond",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412#loop:while.cond",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412#block:while.body",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d#loop:while.cond",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d#block:while.body",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412#loop:while.cond",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412#block:if.then",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d#loop:while.cond",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d#block:if.then",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412#loop:while.cond",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412#block:if.else",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d#loop:while.cond",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d#block:if.else",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412#loop:while.cond",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412#block:if.end",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d#loop:while.cond",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d#block:if.end",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412#block:while.end",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d#block:while.end",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Main.cpp",
-   "target": "xsbench-small-unionized/files/Main.cpp/main-b28b7af6",
+   "source": "xsbench-small-unionized/files/Main.cpp-9bd38710",
+   "target": "xsbench-small-unionized/files/Main.cpp-9bd38710/main-ab2650cc",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/run_event_based_simulation_baseline-ee86c64a",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/run_event_based_simulation_baseline-13801dc1",
    "kind": "contains"
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/fast_forward_LCG-c9286ad1",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/fast_forward_LCG-49a95128",
    "kind": "calls",
    "origin": "ir",
-   "call_file": "xsbench-small-unionized/files/Simulation.cpp",
+   "call_file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "call_line": 62,
    "launches": null
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/LCG_random_double-9be46cdf",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/LCG_random_double-43d05c98",
    "kind": "calls",
    "origin": "ir",
-   "call_file": "xsbench-small-unionized/files/Simulation.cpp",
+   "call_file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "call_line": 65,
    "launches": null
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5",
    "kind": "calls",
    "origin": "ir",
-   "call_file": "xsbench-small-unionized/files/Simulation.cpp",
+   "call_file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "call_line": 66,
    "launches": null
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6",
    "kind": "calls",
    "origin": "ir",
-   "call_file": "xsbench-small-unionized/files/Simulation.cpp",
+   "call_file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "call_line": 71,
    "launches": null
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/pick_mat-4aa70180",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/LCG_random_double-9be46cdf",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/LCG_random_double-43d05c98",
    "kind": "calls",
    "origin": "ir",
-   "call_file": "xsbench-small-unionized/files/Simulation.cpp",
+   "call_file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "call_line": 317,
    "launches": null
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/grid_search-5a87537c",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search-8b253c39",
    "kind": "calls",
    "origin": "ir",
-   "call_file": "xsbench-small-unionized/files/Simulation.cpp",
+   "call_file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "call_line": 214,
    "launches": null
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_macro_xs-99672c5d",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
    "kind": "calls",
    "origin": "ir",
-   "call_file": "xsbench-small-unionized/files/Simulation.cpp",
+   "call_file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "call_line": 236,
    "launches": null
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d",
    "kind": "calls",
    "origin": "ir",
-   "call_file": "xsbench-small-unionized/files/Simulation.cpp",
+   "call_file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "call_line": 122,
    "launches": null
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/calculate_micro_xs-ff3c2828",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/grid_search_nuclide-f51ed412",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d",
    "kind": "calls",
    "origin": "ir",
-   "call_file": "xsbench-small-unionized/files/Simulation.cpp",
+   "call_file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "call_line": 163,
    "launches": null
   },
   {
-   "source": "xsbench-small-unionized/files/Main.cpp/main-b28b7af6",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/run_event_based_simulation_baseline-ee86c64a",
+   "source": "xsbench-small-unionized/files/Main.cpp-9bd38710/main-ab2650cc",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/run_event_based_simulation_baseline-13801dc1",
    "kind": "calls",
    "origin": "stack",
-   "call_file": "xsbench-small-unionized/files/Main.cpp",
+   "call_file": "xsbench-small-unionized/files/Main.cpp-9bd38710",
    "call_line": 65,
    "launches": 1
   },
   {
-   "source": "xsbench-small-unionized/files/Simulation.cpp/run_event_based_simulation_baseline-ee86c64a",
-   "target": "xsbench-small-unionized/files/Simulation.cpp/xs_lookup_kernel_baseline-5017fa7f",
+   "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/run_event_based_simulation_baseline-13801dc1",
+   "target": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
    "kind": "launches",
    "origin": "launch",
-   "call_file": "xsbench-small-unionized/files/Simulation.cpp",
+   "call_file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "call_line": 26,
    "launches": 1
   }
