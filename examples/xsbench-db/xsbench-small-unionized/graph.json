@@ -38,7 +38,9 @@
    "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "line": 50,
    "end_line": 105,
-   "isa_instructions": 814
+   "isa_instructions": 814,
+   "launch_count": 1,
+   "gpu_time_ns": 22842233
   },
   {
    "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#instance:18336829354283970353",
@@ -55,7 +57,7 @@
     1
    ],
    "shared_mem": 0,
-   "occurrences": 1
+   "launch_count": 1
   },
   {
    "id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44#loop:for.cond",
@@ -1334,7 +1336,7 @@
    "origin": "ir",
    "call_file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "call_line": 62,
-   "launches": null
+   "launch_count": null
   },
   {
    "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
@@ -1343,7 +1345,7 @@
    "origin": "ir",
    "call_file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "call_line": 65,
-   "launches": null
+   "launch_count": null
   },
   {
    "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
@@ -1352,7 +1354,7 @@
    "origin": "ir",
    "call_file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "call_line": 66,
-   "launches": null
+   "launch_count": null
   },
   {
    "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
@@ -1361,7 +1363,7 @@
    "origin": "ir",
    "call_file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "call_line": 71,
-   "launches": null
+   "launch_count": null
   },
   {
    "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5",
@@ -1370,7 +1372,7 @@
    "origin": "ir",
    "call_file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "call_line": 317,
-   "launches": null
+   "launch_count": null
   },
   {
    "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6",
@@ -1379,7 +1381,7 @@
    "origin": "ir",
    "call_file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "call_line": 214,
-   "launches": null
+   "launch_count": null
   },
   {
    "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6",
@@ -1388,7 +1390,7 @@
    "origin": "ir",
    "call_file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "call_line": 236,
-   "launches": null
+   "launch_count": null
   },
   {
    "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
@@ -1397,7 +1399,7 @@
    "origin": "ir",
    "call_file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "call_line": 122,
-   "launches": null
+   "launch_count": null
   },
   {
    "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
@@ -1406,7 +1408,7 @@
    "origin": "ir",
    "call_file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "call_line": 163,
-   "launches": null
+   "launch_count": null
   },
   {
    "source": "xsbench-small-unionized/files/Main.cpp-9bd38710/main-ab2650cc",
@@ -1415,7 +1417,7 @@
    "origin": "stack",
    "call_file": "xsbench-small-unionized/files/Main.cpp-9bd38710",
    "call_line": 65,
-   "launches": 1
+   "launch_count": 1
   },
   {
    "source": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/run_event_based_simulation_baseline-13801dc1",
@@ -1424,7 +1426,7 @@
    "origin": "launch",
    "call_file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
    "call_line": 26,
-   "launches": 1
+   "launch_count": 1
   }
  ]
 }

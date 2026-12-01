@@ -5,7 +5,7 @@
     "grid": [66407, 1, 1],
     "block": [256, 1, 1],
     "shared_mem": 0,
-    "count": 1,
+    "launch_count": 1,
     "call_path": [
       {
         "function": "main",
