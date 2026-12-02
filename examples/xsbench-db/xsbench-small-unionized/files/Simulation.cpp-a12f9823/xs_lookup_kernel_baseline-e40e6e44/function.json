@@ -3,7 +3,7 @@
   "label": "xs_lookup_kernel_baseline(Inputs, SimulationData)",
   "symbol": "_Z25xs_lookup_kernel_baseline6Inputs14SimulationData",
   "sha1": "e40e6e4476b079cdf93420d8b3983b908e09cf94",
-  "file": "files/Simulation.cpp-a12f9823",
+  "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
   "line": 50,
   "end_line": 105,
   "source_arch": "gfx942",
@@ -15,29 +15,29 @@
   "calls": [
     {
       "function": "fast_forward_LCG(unsigned long, unsigned long)",
-      "at": "files/Simulation.cpp-a12f9823/fast_forward_LCG-49a95128",
+      "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/fast_forward_LCG-49a95128",
       "line": 62
     },
     {
       "function": "LCG_random_double(unsigned long*)",
-      "at": "files/Simulation.cpp-a12f9823/LCG_random_double-43d05c98",
+      "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/LCG_random_double-43d05c98",
       "line": 65
     },
     {
       "function": "pick_mat(unsigned long*)",
-      "at": "files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5",
+      "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5",
       "line": 66
     },
     {
       "function": "calculate_macro_xs(double, int, long, long, int*, double*, double*, int*, NuclideGridPoint*, int*, double*, int, int, int)",
-      "at": "files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6",
+      "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6",
       "line": 71
     }
   ],
   "launched_by": [
     {
       "function": "run_event_based_simulation_baseline(Inputs, SimulationData, int)",
-      "at": "files/Simulation.cpp-a12f9823/run_event_based_simulation_baseline-13801dc1",
+      "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/run_event_based_simulation_baseline-13801dc1",
       "line": 26,
       "launch_count": 1
     }

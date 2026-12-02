@@ -85,8 +85,11 @@ findingmnemo export runs/app-small runs/app-large -o app-db
 ### Copying a database
 
 Paths in a database are relative to it, so it can be copied or moved as is.
-Source files are named by their directory in the database (`files/<file>-<hash>`),
-which holds a copy of the file; Mneme records and snapshots (`mneme_record`,
+Every reference to something in the database (`function_id`, `file`,
+`kernels` in `program.json`, and the ids in `graph.json`) is a path from its
+root, `<program>/files/<file>-<hash>[/<function>-<hash>]`, so it opens as
+`<db>/<reference>` wherever it appears. Source files are named by their
+directory, which holds a copy of the file; Mneme records and snapshots (`mneme_record`,
 and `prologue`/`epilogue` in `instances.json`) are relative to the program's
 `run_dir`. The only absolute paths are where things came from: `run_dir` and
 `executable` in `program.json`, and `original_path` in each `file.json`.
@@ -158,7 +161,7 @@ xsbench-db/
 Every source file the database names (where functions are defined, and the
 files of call sites and launch call paths) has a directory under `files/`, and
 `file`, in `function.json`, call sites and `launches.json`, is that directory,
-relative to the program directory. Its `file.json` has the file's `sha1` and
+relative to the database. Its `file.json` has the file's `sha1` and
 `original_path`, a list: identical copies of a file, such as a header and its
 installed copy, share one directory. The whole file is in `source.<ext>`: the copy Mneme made
 when it recorded a kernel defined there, else the file the export read from
@@ -178,15 +181,16 @@ Every function directory has a `function.json`:
 | `file`, `line`, `end_line` | definition: the file's directory, such as `files/app.hip-1a2b3c4d`, and lines; `end_line` (the closing brace) for kernels and device functions recorded by Mneme |
 | `source_arch` | the GPU architecture whose compile `source.<ext>` shows |
 | `compiler_generated` | `true` for device code the compiler wrote, such as a copy constructor the class does not declare; it has no `source.<ext>` or `end_line`, and `line` is where the debug info puts it, a line naming the class |
-| `calls`, `called_by` | call sites: `function`, `at` (its directory), `line`, `file` if the call is in another file, and `launch_count` for host calls seen on the way to a launch |
+| `calls`, `called_by` | call sites: `function` (its label), `function_id` (its directory), `line`, `file` if the call is in another file, and `launch_count` for host calls seen on the way to a launch |
 | `launches`, `launched_by` | host function ↔ kernel launch sites with `launch_count` |
 | `body` | basic blocks nested in loops, in IR order: `{"block", "instructions", "lines": [first, last], "calls"}` and `{"loop", "depth", "body"}` |
 | `isa_instructions`, `static_hash`, `mneme_record` | kernels only; `mneme_record` is relative to the program's `run_dir` |
 | `launch_count`, `gpu_time_ns` | kernels Mneme recorded: how many times the kernel was launched during the run and the summed GPU duration of those launches in nanoseconds, from Mneme's `TotalLaunches` and `TotalTimeNs` |
 
 Host call edges are *dynamic* (observed on the way to a kernel launch);
-device call edges are *static* (from the recorded IR). `at` paths are relative
-to the program directory. HIP runtime helpers that device code calls
+device call edges are *static* (from the recorded IR). A `function_id` is the
+function's directory relative to the database, the same string as its node id
+in `graph.json`. HIP runtime helpers that device code calls
 (`__ockl_*`, `__hip_get_*`, functions from `include/hip/`) and functions from
 clang's own headers (`__clang_hip_math.h`, `__clang_hip_cmath.h`, ... in
 `lib/clang/<version>/include/`) are left out.

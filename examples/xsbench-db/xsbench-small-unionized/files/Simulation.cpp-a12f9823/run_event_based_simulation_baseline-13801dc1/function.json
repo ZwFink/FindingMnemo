@@ -3,12 +3,12 @@
   "label": "run_event_based_simulation_baseline(Inputs, SimulationData, int)",
   "symbol": "_Z35run_event_based_simulation_baseline6Inputs14SimulationDatai",
   "sha1": "13801dc1bfe7b114eadfd233e3914e23a9f77a3a",
-  "file": "files/Simulation.cpp-a12f9823",
+  "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
   "line": 16,
   "launches": [
     {
       "function": "xs_lookup_kernel_baseline(Inputs, SimulationData)",
-      "at": "files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
+      "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
       "line": 26,
       "launch_count": 1
     }
@@ -16,8 +16,8 @@
   "called_by": [
     {
       "function": "main",
-      "at": "files/Main.cpp-9bd38710/main-ab2650cc",
-      "file": "files/Main.cpp-9bd38710",
+      "function_id": "xsbench-small-unionized/files/Main.cpp-9bd38710/main-ab2650cc",
+      "file": "xsbench-small-unionized/files/Main.cpp-9bd38710",
       "line": 65,
       "launch_count": 1
     }

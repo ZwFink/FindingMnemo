@@ -3,19 +3,19 @@
   "label": "LCG_random_double(unsigned long*)",
   "symbol": "_Z17LCG_random_doublePm",
   "sha1": "43d05c98552d8027f1ffb2b716303a56d8089056",
-  "file": "files/Simulation.cpp-a12f9823",
+  "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
   "line": 332,
   "end_line": 340,
   "source_arch": "gfx942",
   "called_by": [
     {
       "function": "xs_lookup_kernel_baseline(Inputs, SimulationData)",
-      "at": "files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
+      "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
       "line": 65
     },
     {
       "function": "pick_mat(unsigned long*)",
-      "at": "files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5",
+      "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5",
       "line": 317
     }
   ],

@@ -3,26 +3,26 @@
   "label": "calculate_micro_xs(double, int, long, long, double*, int*, NuclideGridPoint*, long, double*, int, int)",
   "symbol": "_Z18calculate_micro_xsdillPdPiP16NuclideGridPointlS_ii",
   "sha1": "9b91688f8048cff6945686f28c8bd5f0299dd466",
-  "file": "files/Simulation.cpp-a12f9823",
+  "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
   "line": 108,
   "end_line": 190,
   "source_arch": "gfx942",
   "calls": [
     {
       "function": "grid_search_nuclide(long, double, NuclideGridPoint*, long, long)",
-      "at": "files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d",
+      "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d",
       "line": 122
     },
     {
       "function": "grid_search_nuclide(long, double, NuclideGridPoint*, long, long)",
-      "at": "files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d",
+      "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/grid_search_nuclide-ec9ec84d",
       "line": 163
     }
   ],
   "called_by": [
     {
       "function": "calculate_macro_xs(double, int, long, long, int*, double*, double*, int*, NuclideGridPoint*, int*, double*, int, int, int)",
-      "at": "files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6",
+      "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_macro_xs-dbb0c5b6",
       "line": 236
     }
   ],
