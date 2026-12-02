@@ -132,7 +132,7 @@ an editor or `jq` show what is in it. For the XSBench example
 
 ```
 xsbench-db/
-├── index.json                  format version and the list of programs
+├── index.json                  format version (findingmnemo-db/2) and the list of programs
 ├── graph.json                  nodes/edges graph of every program
 ├── xsbench-small-unionized/    one directory per recorded run
 │   ├── program.json            executable, arguments, host, GPU architecture, kernels
@@ -171,21 +171,25 @@ name, has nothing to check it against, so it is copied as it is at export
 time, and the export warns if it changed after the recording. A file the
 export could not read has no `source.<ext>`.
 
-Every function directory has a `function.json`:
+Every function directory has a `function.json`. Every key that applies to a
+function's kind is written, `null` when it is not known and `[]` when a list
+is empty:
 
-| key | meaning |
-| --- | --- |
-| `kind` | `host`, `kernel` or `device` |
-| `sha1` | the function's SHA-1 (see [Directory names](#directory-names)) |
-| `label`, `symbol` | demangled name and linkage name (the plain name for C functions such as `main`) |
-| `file`, `line`, `end_line` | definition: the file's directory, such as `files/app.hip-1a2b3c4d`, and lines; `end_line` (the closing brace) for kernels and device functions recorded by Mneme |
-| `source_arch` | the GPU architecture whose compile `source.<ext>` shows |
-| `compiler_generated` | `true` for device code the compiler wrote, such as a copy constructor the class does not declare; it has no `source.<ext>` or `end_line`, and `line` is where the debug info puts it, a line naming the class |
-| `calls`, `called_by` | call sites: `function` (its label), `function_id` (its directory), `line`, `file` if the call is in another file, and `launch_count` for host calls seen on the way to a launch |
-| `launches`, `launched_by` | host function ↔ kernel launch sites with `launch_count` |
-| `body` | basic blocks nested in loops, in IR order: `{"block", "instructions", "lines": [first, last], "calls"}` and `{"loop", "depth", "body"}` |
-| `isa_instructions`, `static_hash`, `mneme_record` | kernels only; `mneme_record` is relative to the program's `run_dir` |
-| `launch_count`, `gpu_time_ns` | kernels Mneme recorded: how many times the kernel was launched during the run and the summed GPU duration of those launches in nanoseconds, from Mneme's `TotalLaunches` and `TotalTimeNs` |
+| key | kinds | meaning |
+| --- | --- | --- |
+| `kind` | all | `host`, `kernel` or `device` |
+| `label`, `symbol` | all | demangled name and linkage name (the plain name for C functions such as `main`) |
+| `sha1` | all | the function's SHA-1 (see [Directory names](#directory-names)) |
+| `file`, `line` | all | definition: the file's directory, such as `<program>/files/app.hip-1a2b3c4d` (`files/_unknown-<hash>` when the file is not known), and line; for a kernel Mneme did not record, the line of its first instruction |
+| `end_line` | kernel, device | the closing brace, for code recorded by Mneme |
+| `source_arch` | kernel, device | the GPU architecture whose compile `source.<ext>` shows |
+| `compiler_generated` | kernel, device | `true` for device code the compiler wrote, such as a copy constructor the class does not declare; it has no `source.<ext>`, `source_arch` or `end_line`, and `line` is where the debug info puts it, a line naming the class |
+| `calls` | all | call sites: `function` (its label), `function_id` (its directory), `file`, `line`, and `launch_count` for host calls seen on the way to a launch |
+| `called_by` | host, device | the same, for callers |
+| `launches`, `launched_by` | host, kernel | host function ↔ kernel launch sites, with `launch_count` |
+| `body` | kernel, device | basic blocks nested in loops, in IR order: `{"block", "instructions", "lines": [first, last], "calls"}` and `{"loop", "depth", "body"}` |
+| `isa_instructions`, `static_hash`, `mneme_record` | kernel | `mneme_record` is relative to the program's `run_dir` |
+| `launch_count`, `gpu_time_ns` | kernel | how many times the kernel was launched during the run and the summed GPU duration of those launches in nanoseconds, from Mneme's `TotalLaunches` and `TotalTimeNs` |
 
 Every count of launches is a `launch_count`: of a kernel in the run, through a
 call site or launch site, of a `launches.json` row (one kernel, host call path
@@ -356,7 +360,7 @@ G.add_edges_from((e["source"], e["target"], e) for e in g["edges"])
   kernel, from the record it reads last, and its launches from all of them.
 - **Kernels that Mneme did not record**, such as those from libraries not
   built for Mneme, have no IR, source span or loops. Their file comes from the
-  code object's line table, and `entry_line` is the line of their first
+  code object's line table, and `line` is the line of their first
   instruction.
 - **Host lambdas have no scope or line** with `-gline-tables-only`: the
   debug info names their body `operator()`, and several host lambdas in one

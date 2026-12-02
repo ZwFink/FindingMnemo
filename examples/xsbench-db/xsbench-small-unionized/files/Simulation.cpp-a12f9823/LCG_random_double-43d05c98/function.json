@@ -7,15 +7,19 @@
   "line": 332,
   "end_line": 340,
   "source_arch": "gfx942",
+  "compiler_generated": false,
+  "calls": [],
   "called_by": [
     {
       "function": "xs_lookup_kernel_baseline(Inputs, SimulationData)",
       "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/xs_lookup_kernel_baseline-e40e6e44",
+      "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
       "line": 65
     },
     {
       "function": "pick_mat(unsigned long*)",
       "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/pick_mat-0b3bfee5",
+      "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
       "line": 317
     }
   ],
@@ -23,7 +27,8 @@
     {
       "block": "entry",
       "instructions": 8,
-      "lines": [338, 339]
+      "lines": [338, 339],
+      "calls": []
     }
   ]
 }

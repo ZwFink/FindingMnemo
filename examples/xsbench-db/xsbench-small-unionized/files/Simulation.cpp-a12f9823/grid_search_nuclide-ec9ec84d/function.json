@@ -7,15 +7,19 @@
   "line": 270,
   "end_line": 290,
   "source_arch": "gfx942",
+  "compiler_generated": false,
+  "calls": [],
   "called_by": [
     {
       "function": "calculate_micro_xs(double, int, long, long, double*, int*, NuclideGridPoint*, long, double*, int, int)",
       "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
+      "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
       "line": 122
     },
     {
       "function": "calculate_micro_xs(double, int, long, long, double*, int*, NuclideGridPoint*, long, double*, int, int)",
       "function_id": "xsbench-small-unionized/files/Simulation.cpp-a12f9823/calculate_micro_xs-9b91688f",
+      "file": "xsbench-small-unionized/files/Simulation.cpp-a12f9823",
       "line": 163
     }
   ],
@@ -23,7 +27,8 @@
     {
       "block": "entry",
       "instructions": 2,
-      "lines": [275, 277]
+      "lines": [275, 277],
+      "calls": []
     },
     {
       "loop": "while.cond",
@@ -32,33 +37,40 @@
         {
           "block": "while.cond",
           "instructions": 5,
-          "lines": [272, 277]
+          "lines": [272, 277],
+          "calls": []
         },
         {
           "block": "while.body",
           "instructions": 6,
-          "lines": [279, 281]
+          "lines": [279, 281],
+          "calls": []
         },
         {
           "block": "if.then",
           "instructions": 1,
-          "lines": [282, 282]
+          "lines": [282, 282],
+          "calls": []
         },
         {
           "block": "if.else",
-          "instructions": 1
+          "instructions": 1,
+          "lines": null,
+          "calls": []
         },
         {
           "block": "if.end",
           "instructions": 4,
-          "lines": [277, 286]
+          "lines": [277, 286],
+          "calls": []
         }
       ]
     },
     {
       "block": "while.end",
       "instructions": 1,
-      "lines": [289, 289]
+      "lines": [289, 289],
+      "calls": []
     }
   ]
 }
