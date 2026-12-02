@@ -715,7 +715,7 @@ def _write_function(prog: _Program, fn: _Function, source: Optional[str], source
                 "grid": [inst["GridDims"][d] for d in "xyz"],
                 "block": [inst["BlockDims"][d] for d in "xyz"],
                 "shared_mem": inst["SharedMem"],
-                "occurrences": inst["Occurrences"],
+                "launch_count": inst["Occurrences"],
                 "prologue": prog.record_ref(os.path.join(record_dir, inst["Prologue"])),
                 "epilogue": prog.record_ref(os.path.join(record_dir, inst["Epilogue"])),
             } for dyn_hash, inst in k.record["instances"].items()])
@@ -761,7 +761,7 @@ def _write_program(prog: _Program, out: str, names: Optional[_Names] = None) -> 
         "grid": list(p.grid),
         "block": list(p.block),
         "shared_mem": p.shared_mem,
-        "count": p.count,
+        "launch_count": p.count,
         "call_path": [{"function": prog.functions[("host", f.function)].display_name,
                        "function_id": prog.function_id(prog.functions[("host", f.function)]),
                        "file": prog.file_ref(f.file), "line": f.line} for f in p.frames],
@@ -841,6 +841,8 @@ def _graph(prog: _Program, nodes: list, edges: list) -> None:
             attrs["end_line"] = fn.end_line
         if fn.kernel and fn.kernel.code.instructions:
             attrs["isa_instructions"] = fn.kernel.code.instructions
+        if fn.kernel and fn.kernel.record:
+            attrs.update(_launch_totals(fn.kernel.record))
         node(fn_id(fn), f"{fn.kind}_function", fn.display_name, **attrs)
         edge(prog.ref(os.path.dirname(fn.path)), fn_id(fn), "contains")
 
@@ -850,7 +852,7 @@ def _graph(prog: _Program, nodes: list, edges: list) -> None:
                 node(inst_id, "kernel_instance", dyn_hash,
                      grid=[inst["GridDims"][d] for d in "xyz"],
                      block=[inst["BlockDims"][d] for d in "xyz"],
-                     shared_mem=inst["SharedMem"], occurrences=inst["Occurrences"])
+                     shared_mem=inst["SharedMem"], launch_count=inst["Occurrences"])
                 edge(fn_id(fn), inst_id, "has_instance")
 
         if not fn.ir_fn:
@@ -869,7 +871,7 @@ def _graph(prog: _Program, nodes: list, edges: list) -> None:
 
     for e in prog.edges.values():
         edge(fn_id(e.caller), fn_id(e.callee), "launches" if e.origin == "launch" else "calls",
-             origin=e.origin, call_file=file_id(e.file), call_line=e.line, launches=e.launches)
+             origin=e.origin, call_file=file_id(e.file), call_line=e.line, launch_count=e.launches)
 
 
 def _write_graph(path: str, nodes: list, edges: list) -> None:

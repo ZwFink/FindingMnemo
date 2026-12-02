@@ -136,7 +136,7 @@ xsbench-db/
 ├── graph.json                  nodes/edges graph of every program
 ├── xsbench-small-unionized/    one directory per recorded run
 │   ├── program.json            executable, arguments, host, GPU architecture, kernels
-│   ├── launches.json           every launch: kernel, host call path, grid, block, count
+│   ├── launches.json           every launch: kernel, host call path, grid, block, launch_count
 │   ├── graph.json              this program's part of the top-level graph.json
 │   ├── files/                  application source files
 │   │   ├── Main.cpp-9bd38710/
@@ -186,6 +186,13 @@ Every function directory has a `function.json`:
 | `body` | basic blocks nested in loops, in IR order: `{"block", "instructions", "lines": [first, last], "calls"}` and `{"loop", "depth", "body"}` |
 | `isa_instructions`, `static_hash`, `mneme_record` | kernels only; `mneme_record` is relative to the program's `run_dir` |
 | `launch_count`, `gpu_time_ns` | kernels Mneme recorded: how many times the kernel was launched during the run and the summed GPU duration of those launches in nanoseconds, from Mneme's `TotalLaunches` and `TotalTimeNs` |
+
+Every count of launches is a `launch_count`: of a kernel in the run, through a
+call site or launch site, of a `launches.json` row (one kernel, host call path
+and launch configuration), and of an instance in `instances.json` (the launches
+that match a configuration Mneme captured). Mneme captures a few
+configurations per kernel (`mneme record -mr`, 4 by default), so the instances'
+counts can add up to less than the kernel's.
 
 Host call edges are *dynamic* (observed on the way to a kernel launch);
 device call edges are *static* (from the recorded IR). A `function_id` is the
@@ -299,7 +306,7 @@ Example queries:
 ```bash
 cd xsbench-db
 # Which host call paths launch each kernel, and how often.
-jq -r '.[] | "\(.kernel) x\(.count): " + ([.call_path[].function] | join(" -> "))' \
+jq -r '.[] | "\(.kernel) x\(.launch_count): " + ([.call_path[].function] | join(" -> "))' \
   xsbench-small-unionized/launches.json
 
 # Call graph of one program.
@@ -317,7 +324,8 @@ graph tools. Node ids are paths in the database (`#loop:`, `#block:` and
 `#instance:` name the parts of a function), and edge kinds are `contains`,
 `calls`, `launches` and `has_instance`. A function's `file` and a call edge's
 `call_file` are the id of a `source_file` node, whose `source` is its copy of
-the file. Every node has a readable `label`: a function's demangled name (its
+the file. A recorded kernel's node has its `launch_count` and `gpu_time_ns`,
+and a dynamic edge its `launch_count`. Every node has a readable `label`: a function's demangled name (its
 linkage name is `symbol`), a file's name, the program's directory, an
 instance's dynamic hash, or a loop's or block's IR name. Each program directory also has a `graph.json` with only that
 program's nodes and edges, under the same ids:
